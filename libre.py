@@ -16,7 +16,9 @@ How Libre trades (defaults: MA strategy on H1 and H4):
   * Open:  strategy signal + open filter + session-hours filter (07:00-23:59 UTC).
   * Close: the opposite signal (at level 0) closes that timeframe's open trades in that direction.
   * SL and TP come from the indicator (they are never trailed).
-  * A trade is also closed when it is more than 80 points in profit or in loss, or older than 30 bars.
+  * A trade is also closed when it is more than 80 points in profit or in loss, or older than 30 bars. The 80
+    points suit 5-digit forex but are only $0.80 on gold, so by default the limit is LIBRE_CLOSE_ATR_MULT x ATR(14)
+    of the trade's timeframe instead (None = the original 80 points).
 
 Changed from the original EA: the bot's classic risk rules apply to every new trade. It must pass the bot's
 block_reason() (trading hours, spread, max open trades, daily loss limit, algo trading on), its lot size risks
@@ -79,6 +81,18 @@ def ma_series(x, period, method):
     return out
 
 
+def atr_closed(h, l, c, n=14):
+    """Wilder ATR(n) of the closed bars (the last row is the bar still forming, so it is left out). 0 if too few."""
+    h, l, c = h[:-1], l[:-1], c[:-1]
+    if len(c) <= n:
+        return 0.0
+    tr = np.maximum(h[1:] - l[1:], np.maximum(np.abs(h[1:] - c[:-1]), np.abs(l[1:] - c[:-1])))
+    a = tr[:n].mean()
+    for x in tr[n:]:
+        a += (x - a) / n
+    return float(a)
+
+
 class Series:
     """Indicator values addressed like MQL: s[0] = forming bar, s[1] = previous bar, ..."""
 
@@ -136,6 +150,7 @@ class StgMA:
         self.ind = Series(vals)
         self.open = Series(o)
         self._h, self._l, self._c = h, l, c
+        self.atr = atr_closed(h, l, c)                # for the profit/loss exits (LIBRE_CLOSE_ATR_MULT)
 
     def signal_open(self, cmd, method, level, shift, pip_size):
         ind, op = self.ind, self.open
@@ -316,14 +331,7 @@ class LibreEngine:
             ptype = self.mt5.POSITION_TYPE_BUY if closing_buys else 1
             for p in mine:
                 if p.type == ptype:
-                    try:
-                        self.close_position(p)
-                        self.orders.pop(p.ticket, None)
-                        self.event("info", f"{label}: closed {'BUY' if closing_buys else 'SELL'} #{p.ticket} "
-                                           f"on close signal")
-                        self.mt5.wait_for_snapshot()      # so the open-trade count below is current
-                    except Exception as e:
-                        self.event("error", f"{label}: close #{p.ticket} failed: {e}")
+                    self.close_trade(p, label, f"{'BUY' if closing_buys else 'SELL'} close signal")
         if sig_open != 0:
             side = "BUY" if sig_open > 0 else "SELL"
             br = self.block_reason()                  # classic risk rules, same as the classic strategy
@@ -393,14 +401,9 @@ class LibreEngine:
                 continue
             cmd = BUY if p.type == self.mt5.POSITION_TYPE_BUY else SELL
             label = f"Libre {s.NAME} {tf}"
-            why = self.close_condition(p, cmd, P, tf_secs, now, i)
+            why = self.close_condition(p, cmd, P, tf_secs, now, i, s)
             if why:
-                try:
-                    self.close_position(p)
-                    self.orders.pop(p.ticket, None)
-                    self.event("info", f"{label}: closed #{p.ticket} ({why})")
-                except Exception as e:
-                    self.event("error", f"{label}: close #{p.ticket} failed: {e}")
+                self.close_trade(p, label, why)
                 continue
             risk = getattr(C, "LIBRE_RISK_MARGIN_MAX", 1.0)
             sl_new, sl_ok = self.new_stop(p, cmd, SL, P["PriceStopMethod"], P["PriceStopLevel"], s, i, t, acc, risk)
@@ -416,15 +419,38 @@ class LibreEngine:
             if k not in live:
                 self.orders.pop(k)
 
-    def close_condition(self, p, cmd, P, tf_secs, now, i):
+    def close_trade(self, p, label, why):
+        """Close one Libre trade, then wait for the EA's next snapshot. Until it arrives the closed trade is still
+        listed, so the next tick would try to close it again (and the open-trade count would be one too high)."""
+        try:
+            self.close_position(p)
+        except Exception as e:
+            self.event("error", f"{label}: close #{p.ticket} failed: {e}")
+            return
+        self.orders.pop(p.ticket, None)
+        self.event("info", f"{label}: closed #{p.ticket} ({why})")
+        self.mt5.wait_for_snapshot()
+
+    def close_condition(self, p, cmd, P, tf_secs, now, i, s):
         """Strategy::OnOrderOpen close conditions, checked by Order::ProcessConditions (any one closes)."""
         oct_ = P["OrderCloseTime"]
         if oct_ != 0:
             limit = oct_ * 60 if oct_ > 0 else int(round(-oct_ * tf_secs))
             if now - p.time > limit:
                 return f"open longer than {abs(oct_)} {'minutes' if oct_ > 0 else 'bars'}"
+        move = (p.price_current - p.price_open) * (1 if cmd == BUY else -1)
+        mult = getattr(C, "LIBRE_CLOSE_ATR_MULT", None)
+        if mult and s.atr > 0:
+            # Changed from the original: its 80-point limits are 8 pips on 5-digit forex (about one H1 ATR there)
+            # but only $0.80 on gold, so both limits are mult x ATR(14) of the trade's timeframe instead.
+            dist, d = mult * s.atr, i.digits
+            if P["OrderCloseLoss"] and move < -dist:
+                return f"loss {-move:.{d}f} > {mult:g} ATR ({dist:.{d}f})"
+            if P["OrderCloseProfit"] and move > dist:
+                return f"profit {move:.{d}f} > {mult:g} ATR ({dist:.{d}f})"
+            return None
         # ORDER_PROP_PROFIT_PIPS = (price_current - price_open) * direction * 10^digits, cast to long
-        pts = int((p.price_current - p.price_open) * (1 if cmd == BUY else -1) * 10 ** i.digits)
+        pts = int(move * 10 ** i.digits)
         if P["OrderCloseLoss"] and pts < -P["OrderCloseLoss"]:
             return f"loss {-pts} pts > {P['OrderCloseLoss']}"
         if P["OrderCloseProfit"] and pts > P["OrderCloseProfit"]:

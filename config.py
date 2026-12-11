@@ -33,7 +33,7 @@ ALLOW_LIVE = False
 # ---------------- Which strategy engine runs ----------------
 # "classic" = this bot's own EMA/pullback/FVG strategy below, with the risk rules further down.
 # "libre"   = Python port of EA31337-Libre (libre.py). It uses the Libre EA's own signals and exits: SL/TP from its
-#             indicator, and trades closed on the opposite signal, at +/-80 points or after 30 bars. The classic
+#             indicator, and trades closed on the opposite signal, at +/-1 ATR (see below) or after 30 bars. The classic
 #             strategy and range filter are NOT used, but the risk rules below ARE (same as classic): lot size from
 #             RISK_PER_TRADE_PCT at Libre's stop, MAX_OPEN_TRADES, MAX_DAILY_LOSS_PCT, MAX_SPREAD_POINTS, MAX_LOT,
 #             DEVIATION_POINTS and the trading hours. SL_ATR_MULT / RISK_REWARD are classic-only (Libre sets its own).
@@ -44,6 +44,9 @@ LIBRE_TIMEFRAMES = ("H1", "H4")       # Libre's default timeframes
 LIBRE_RISK_MARGIN_MAX = 1.0           # Libre's EA_Risk_MarginMax (caps how far SL/TP can be, in % of account)
 LIBRE_MAX_SIGNAL_DELAY_SEC = 60       # a bar is only checked for a signal if the bot saw it open within this many
                                       # seconds; a bar already running at start-up/turn-on/reconnect is skipped
+LIBRE_CLOSE_ATR_MULT = 1.0            # close a trade once it is this many ATR(14) of its timeframe in profit or in
+                                      # loss. Libre's own 80 points (8 pips on 5-digit forex, about 1 H1 ATR there)
+                                      # are only $0.80 on gold. None = the original 80 points.
 
 # ---------------- Strategy (EMA crossover + RSI + trend filter, ATR stops) ----------------
 EMA_FAST = 20
