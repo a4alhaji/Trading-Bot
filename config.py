@@ -6,7 +6,7 @@ import os
 
 # ---------------- Dashboard ----------------
 # The dashboard is served by the bot itself. Open http://localhost:8765 in your browser.
-DASHBOARD_HOST = "127.0.0.1"   # "127.0.0.1" = only this computer. To reach it from your phone or another
+DASHBOARD_HOST = "127.0.0.1"     # "127.0.0.1" = only this computer. To reach it from your phone or another
                                # PC, use "0.0.0.0" AND set a password below (the bot refuses to start otherwise).
 DASHBOARD_PORT = 8765
 DASHBOARD_PASSWORD = os.getenv("DASHBOARD_PASSWORD", "")   # browser asks for it (username can be anything)
@@ -16,7 +16,7 @@ DASHBOARD_PASSWORD = os.getenv("DASHBOARD_PASSWORD", "")   # browser asks for it
 BRIDGE_TOKEN = "bda1e832f1874f8d90e60e148facdc9a92756d3a6eeb4f1b"
 BRIDGE_PORT = 8766
 
-SYMBOL = "XAUUSD247m"         # your broker may use "GOLD", "XAUUSD.m", "XAUUSDm", etc.
+SYMBOL = "XAUUSD"         # your broker may use "GOLD", "XAUUSD.m", "XAUUSDm", etc.
 TIMEFRAME = "M15"         # M1, M5, M15, M30, H1, H4, D1
 MAGIC = 560011            # tags this bot's trades so it never touches your manual ones
 
@@ -29,6 +29,21 @@ HISTORY_DAYS = 30         # how far back the dashboard's stats and trade history
 ALLOW_LIVE = False
 
 
+
+# ---------------- Which strategy engine runs ----------------
+# "classic" = this bot's own EMA/pullback/FVG strategy below, with the risk rules further down.
+# "libre"   = Python port of EA31337-Libre (libre.py). It uses the Libre EA's own signals and exits: SL/TP from its
+#             indicator, and trades closed on the opposite signal, at +/-80 points or after 30 bars. The classic
+#             strategy and range filter are NOT used, but the risk rules below ARE (same as classic): lot size from
+#             RISK_PER_TRADE_PCT at Libre's stop, MAX_OPEN_TRADES, MAX_DAILY_LOSS_PCT, MAX_SPREAD_POINTS, MAX_LOT,
+#             DEVIATION_POINTS and the trading hours. SL_ATR_MULT / RISK_REWARD are classic-only (Libre sets its own).
+#             Requires the updated MT5MacBridge EA (recompile it in MetaEditor and re-attach it).
+STRATEGY = "libre"
+LIBRE_STRATEGY = "MA"                 # Libre's default strategy (only MA is ported so far)
+LIBRE_TIMEFRAMES = ("H1", "H4")       # Libre's default timeframes
+LIBRE_RISK_MARGIN_MAX = 1.0           # Libre's EA_Risk_MarginMax (caps how far SL/TP can be, in % of account)
+LIBRE_MAX_SIGNAL_DELAY_SEC = 60       # a bar is only checked for a signal if the bot saw it open within this many
+                                      # seconds; a bar already running at start-up/turn-on/reconnect is skipped
 
 # ---------------- Strategy (EMA crossover + RSI + trend filter, ATR stops) ----------------
 EMA_FAST = 20
@@ -55,6 +70,13 @@ FVG_MIN_ATR = 0.3             # ignore gaps smaller than 0.3 * ATR (noise)
 FVG_LOOKBACK_BARS = 30        # only gaps formed in the last 30 candles (7.5h on M15)
 FVG_SL_BUFFER_ATR = 0.2       # stop goes this far (in ATR) beyond the far edge of the gap
 FVG_MIN_SL_ATR = 0.8          # ...but never closer than 0.8 * ATR from entry
+
+# Range / consolidation filter: skip signals when the market is not trending.
+# A signal is treated as "ranging" if EITHER check fails.
+RANGE_FILTER = "block"        # "block" = skip ranging signals, "log" = trade anyway but log what would be skipped, "off"
+ADX_PERIOD = 14
+ADX_MIN = 20                  # ADX below this = weak/no trend
+MIN_EMA_SEP_ATR = 0.4         # EMA20 and EMA50 must be at least 0.4 * ATR apart
 
 # Turn the bot back on automatically after a restart/reboot if it was on before (needed for VPS hosting).
 RESUME_ON_RESTART = True

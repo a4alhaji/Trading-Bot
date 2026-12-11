@@ -7870,3 +7870,2222 @@ BrokenPipeError: [Errno 32] Broken pipe
 2026-11-24 09:30:49,141 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
 2026-11-24 09:30:49,401 ERROR Loop error: MT5 terminal is disconnected.
 2026-11-24 09:30:54,781 INFO Scan: no signal - close 3616.70, EMA20 3630.68 < EMA50 3636.29 (down), above EMA200, RSI 36.8
+2026-11-24 09:45:01,108 INFO Scan: no signal - close 3623.72, EMA20 3630.01 < EMA50 3635.79 (down), above EMA200, RSI 43.2
+2026-11-24 10:00:01,261 INFO Scan: no signal - close 3621.12, EMA20 3629.17 < EMA50 3635.22 (down), above EMA200, RSI 41.5
+2026-11-24 10:15:01,075 INFO Scan: no signal - close 3620.49, EMA20 3628.34 < EMA50 3634.64 (down), above EMA200, RSI 41.1
+2026-11-24 10:30:01,174 INFO Scan: no signal - close 3610.07, EMA20 3626.60 < EMA50 3633.68 (down), below EMA200, RSI 34.9
+2026-11-24 10:42:34,330 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63263)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1171, in do_POST
+    self._send(200, self.engine.bridge.next_command())
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-24 10:45:00,676 INFO Scan: no signal - close 3625.55, EMA20 3626.50 < EMA50 3633.36 (down), above EMA200, RSI 47.6
+2026-11-24 11:00:00,670 INFO Scan: no signal - close 3619.16, EMA20 3625.80 < EMA50 3632.80 (down), above EMA200, RSI 43.8
+2026-11-24 11:15:01,541 INFO Scan: no signal - close 3621.63, EMA20 3625.40 < EMA50 3632.36 (down), above EMA200, RSI 45.6
+2026-11-24 11:30:00,627 INFO Scan: no signal - close 3617.24, EMA20 3624.63 < EMA50 3631.77 (down), above EMA200, RSI 43.0
+2026-11-24 11:45:00,662 INFO Scan: no signal - close 3623.72, EMA20 3624.54 < EMA50 3631.46 (down), above EMA200, RSI 47.8
+2026-11-24 12:00:00,438 INFO Scan: no signal - close 3622.10, EMA20 3624.31 < EMA50 3631.09 (down), above EMA200, RSI 46.7
+2026-11-24 12:04:36,273 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-24 12:04:36,287 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-24 12:15:00,319 INFO Scan: no signal - close 3623.26, EMA20 3624.21 < EMA50 3630.78 (down), above EMA200, RSI 47.6
+2026-11-24 12:30:00,409 INFO Scan: no signal - close 3622.68, EMA20 3624.06 < EMA50 3630.46 (down), above EMA200, RSI 47.2
+2026-11-24 12:45:00,618 INFO Scan: no signal - close 3623.37, EMA20 3624.00 < EMA50 3630.19 (down), above EMA200, RSI 47.8
+2026-11-24 13:00:00,207 INFO Scan: no signal - close 3629.32, EMA20 3624.50 < EMA50 3630.15 (down), above EMA200, RSI 52.8
+2026-11-24 13:15:00,121 INFO Scan: no signal - close 3624.65, EMA20 3624.52 < EMA50 3629.94 (down), above EMA200, RSI 48.8
+2026-11-24 13:30:00,403 INFO Scan: no signal - close 3628.97, EMA20 3624.94 < EMA50 3629.90 (down), above EMA200, RSI 52.4
+2026-11-24 13:45:00,312 INFO Scan: no signal - close 3634.17, EMA20 3625.82 < EMA50 3630.07 (down), above EMA200, RSI 56.3
+2026-11-24 14:00:01,160 INFO Scan: no signal - close 3635.33, EMA20 3626.73 < EMA50 3630.27 (down), above EMA200, RSI 57.2
+2026-11-24 14:15:01,194 INFO Scan: no signal - close 3622.82, EMA20 3626.35 < EMA50 3629.98 (down), above EMA200, RSI 46.6
+2026-11-24 14:30:01,090 INFO Scan: no signal - close 3626.52, EMA20 3626.37 < EMA50 3629.84 (down), above EMA200, RSI 49.6
+2026-11-24 14:45:01,089 INFO Scan: no signal - close 3643.49, EMA20 3628.00 < EMA50 3630.38 (down), above EMA200, RSI 60.4
+2026-11-24 15:00:01,014 INFO Scan: no signal - close 3642.03, EMA20 3629.34 < EMA50 3630.84 (down), above EMA200, RSI 59.2
+2026-11-24 15:15:01,196 INFO Scan: no signal - close 3631.61, EMA20 3629.55 < EMA50 3630.87 (down), above EMA200, RSI 51.5
+2026-11-24 15:30:01,118 INFO Scan: no signal - close 3626.77, EMA20 3629.29 < EMA50 3630.71 (down), above EMA200, RSI 48.4
+2026-11-24 15:45:01,133 INFO Scan: no signal - close 3617.04, EMA20 3628.12 < EMA50 3630.17 (down), above EMA200, RSI 42.7
+2026-11-24 16:00:01,154 INFO Scan: no signal - close 3614.80, EMA20 3626.85 < EMA50 3629.57 (down), below EMA200, RSI 41.5
+2026-11-24 16:15:00,976 INFO Scan: no signal - close 3616.79, EMA20 3625.89 < EMA50 3629.07 (down), above EMA200, RSI 43.0
+2026-11-24 16:30:00,844 INFO Scan: no signal - close 3618.84, EMA20 3625.22 < EMA50 3628.67 (down), above EMA200, RSI 44.6
+2026-11-24 16:45:00,924 INFO Scan: no signal - close 3627.89, EMA20 3625.48 < EMA50 3628.63 (down), above EMA200, RSI 51.2
+2026-11-24 17:00:00,936 INFO Scan: no signal - close 3621.94, EMA20 3625.14 < EMA50 3628.37 (down), above EMA200, RSI 47.2
+2026-11-24 17:15:00,675 INFO Scan: no signal - close 3602.71, EMA20 3623.00 < EMA50 3627.37 (down), below EMA200, RSI 37.2
+2026-11-24 17:30:00,892 INFO Scan: no signal - close 3591.05, EMA20 3619.96 < EMA50 3625.94 (down), below EMA200, RSI 32.7
+2026-11-24 17:45:00,921 INFO Scan: no signal - close 3582.40, EMA20 3616.38 < EMA50 3624.23 (down), below EMA200, RSI 29.8
+2026-11-24 18:00:00,651 INFO Scan: no signal - close 3569.09, EMA20 3611.88 < EMA50 3622.07 (down), below EMA200, RSI 26.0
+2026-11-24 18:15:00,694 INFO Scan: no signal - close 3567.71, EMA20 3607.67 < EMA50 3619.94 (down), below EMA200, RSI 25.6
+2026-11-24 18:30:00,648 INFO Scan: no signal - close 3566.90, EMA20 3603.79 < EMA50 3617.86 (down), below EMA200, RSI 25.4
+2026-11-24 18:45:00,793 INFO Scan: no signal - close 3574.94, EMA20 3601.04 < EMA50 3616.18 (down), below EMA200, RSI 31.8
+2026-11-24 19:00:00,813 INFO Scan: no signal - close 3564.86, EMA20 3597.60 < EMA50 3614.16 (down), below EMA200, RSI 28.5
+2026-11-24 19:03:45,121 INFO Bot turned OFF. Open trades keep their SL/TP.
+2026-11-24 19:03:47,598 INFO Bot turned ON (auto mode)
+2026-11-24 19:15:00,863 INFO Scan: no signal - close 3570.69, EMA20 3595.03 < EMA50 3612.46 (down), below EMA200, RSI 32.9
+2026-11-24 19:30:00,773 INFO Scan: no signal - close 3564.18, EMA20 3592.09 < EMA50 3610.57 (down), below EMA200, RSI 30.6
+2026-11-24 19:45:00,566 INFO Scan: no signal - close 3567.58, EMA20 3589.76 < EMA50 3608.88 (down), below EMA200, RSI 33.2
+2026-11-24 20:00:00,632 INFO Scan: no signal - close 3566.74, EMA20 3587.57 < EMA50 3607.23 (down), below EMA200, RSI 32.8
+2026-11-24 20:15:00,705 INFO Scan: no signal - close 3562.67, EMA20 3585.20 < EMA50 3605.48 (down), below EMA200, RSI 31.3
+2026-11-24 20:30:00,836 INFO Scan: no signal - close 3562.47, EMA20 3583.03 < EMA50 3603.79 (down), below EMA200, RSI 31.2
+2026-11-24 20:45:00,762 INFO Scan: no signal - close 3556.62, EMA20 3580.52 < EMA50 3601.94 (down), below EMA200, RSI 28.9
+2026-11-24 21:00:00,605 INFO Scan: no signal - close 3554.99, EMA20 3578.09 < EMA50 3600.10 (down), below EMA200, RSI 28.2
+2026-11-24 21:15:00,428 INFO Scan: no signal - close 3560.32, EMA20 3576.39 < EMA50 3598.54 (down), below EMA200, RSI 33.4
+2026-11-24 21:30:00,494 INFO Scan: no signal - close 3556.66, EMA20 3574.51 < EMA50 3596.90 (down), below EMA200, RSI 31.7
+2026-11-24 21:45:00,261 INFO Scan: no signal - close 3558.95, EMA20 3573.03 < EMA50 3595.41 (down), below EMA200, RSI 33.9
+2026-11-24 22:00:00,527 INFO Scan: no signal - close 3556.14, EMA20 3571.42 < EMA50 3593.87 (down), below EMA200, RSI 32.5
+2026-11-24 22:15:01,149 INFO Scan: no signal - close 3557.54, EMA20 3570.10 < EMA50 3592.45 (down), below EMA200, RSI 34.0
+2026-11-24 22:30:01,179 INFO Scan: no signal - close 3551.32, EMA20 3568.31 < EMA50 3590.83 (down), below EMA200, RSI 30.8
+2026-11-24 22:45:01,276 INFO Scan: no signal - close 3548.80, EMA20 3566.45 < EMA50 3589.18 (down), below EMA200, RSI 29.6
+2026-11-24 23:00:01,278 INFO Scan: no signal - close 3552.85, EMA20 3565.16 < EMA50 3587.76 (down), below EMA200, RSI 34.1
+2026-11-24 23:15:01,249 INFO Scan: no signal - close 3550.86, EMA20 3563.80 < EMA50 3586.31 (down), below EMA200, RSI 33.0
+2026-11-24 23:30:01,383 INFO Scan: no signal - close 3552.55, EMA20 3562.72 < EMA50 3584.99 (down), below EMA200, RSI 34.9
+2026-11-24 23:45:01,054 INFO Scan: no signal - close 3553.17, EMA20 3561.81 < EMA50 3583.74 (down), below EMA200, RSI 35.6
+2026-11-25 00:00:01,025 INFO Scan: no signal - close 3556.72, EMA20 3561.33 < EMA50 3582.68 (down), below EMA200, RSI 39.9
+2026-11-25 00:10:18,146 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-25 00:10:18,238 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-25 00:10:23,676 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-25 00:12:02,172 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-25 00:12:02,398 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-25 01:00:01,478 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-25 01:00:01,778 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-25 01:00:23,419 INFO Scan: no signal - close 3561.18, EMA20 3560.75 < EMA50 3580.01 (down), below EMA200, RSI 45.3
+2026-11-25 01:00:30,774 INFO SELL signal: Skipped: Spread too wide (340 pts, max 250)
+2026-11-25 01:00:33,902 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-25 01:15:01,026 INFO Scan: no signal - close 3562.63, EMA20 3560.84 < EMA50 3578.56 (down), below EMA200, RSI 47.5
+2026-11-25 01:30:00,905 INFO Scan: no signal - close 3566.56, EMA20 3561.38 < EMA50 3578.09 (down), below EMA200, RSI 51.9
+2026-11-25 01:45:00,906 INFO Scan: no signal - close 3554.77, EMA20 3560.75 < EMA50 3577.17 (down), below EMA200, RSI 40.7
+2026-11-25 02:00:00,888 INFO Scan: no signal - close 3551.08, EMA20 3559.83 < EMA50 3576.15 (down), below EMA200, RSI 38.0
+2026-11-25 02:15:00,989 INFO Scan: no signal - close 3551.06, EMA20 3559.00 < EMA50 3575.17 (down), below EMA200, RSI 37.9
+2026-11-25 02:30:00,955 INFO Scan: no signal - close 3542.62, EMA20 3557.44 < EMA50 3573.89 (down), below EMA200, RSI 32.2
+2026-11-25 02:45:00,876 INFO Scan: no signal - close 3543.87, EMA20 3556.14 < EMA50 3572.71 (down), below EMA200, RSI 33.8
+2026-11-25 03:00:00,924 INFO Scan: no signal - close 3548.74, EMA20 3555.44 < EMA50 3571.77 (down), below EMA200, RSI 39.8
+2026-11-25 03:15:00,753 INFO Scan: no signal - close 3540.29, EMA20 3553.99 < EMA50 3570.54 (down), below EMA200, RSI 34.0
+2026-11-25 03:30:00,656 INFO Scan: no signal - close 3541.82, EMA20 3552.83 < EMA50 3569.41 (down), below EMA200, RSI 35.8
+2026-11-25 03:45:00,791 INFO Scan: no signal - close 3551.92, EMA20 3552.75 < EMA50 3568.72 (down), below EMA200, RSI 46.3
+2026-11-25 04:00:00,800 INFO Scan: no signal - close 3546.43, EMA20 3552.15 < EMA50 3567.85 (down), below EMA200, RSI 42.3
+2026-11-25 04:15:00,707 INFO Scan: no signal - close 3559.80, EMA20 3552.87 < EMA50 3567.53 (down), below EMA200, RSI 53.0
+2026-11-25 04:30:00,629 INFO Scan: no signal - close 3565.28, EMA20 3554.06 < EMA50 3567.45 (down), below EMA200, RSI 56.6
+2026-11-25 04:45:00,662 INFO Scan: no signal - close 3557.05, EMA20 3554.34 < EMA50 3567.04 (down), below EMA200, RSI 50.4
+2026-11-25 05:00:02,749 INFO SELL signal: Placed automatically
+2026-11-25 05:00:02,750 INFO Placed SELL 0.05 lots @ 3550.877 (SL 3567.847, TP 3516.938)
+2026-11-25 05:15:00,594 INFO Scan: no signal - close 3557.64, EMA20 3554.35 < EMA50 3566.06 (down), below EMA200, RSI 51.0
+2026-11-25 05:30:00,564 INFO Scan: no signal - close 3550.94, EMA20 3554.02 < EMA50 3565.46 (down), below EMA200, RSI 46.7
+2026-11-25 05:45:01,662 INFO Scan: no signal - close 3550.13, EMA20 3553.65 < EMA50 3564.86 (down), below EMA200, RSI 46.1
+2026-11-25 06:00:00,555 INFO Scan: no signal - close 3548.25, EMA20 3553.14 < EMA50 3564.21 (down), below EMA200, RSI 44.9
+2026-11-25 06:15:01,714 INFO Scan: no signal - close 3549.32, EMA20 3552.77 < EMA50 3563.63 (down), below EMA200, RSI 45.8
+2026-11-25 06:30:00,938 INFO Scan: no signal - close 3551.27, EMA20 3552.63 < EMA50 3563.14 (down), below EMA200, RSI 47.5
+2026-11-25 06:45:00,851 INFO Scan: no signal - close 3547.94, EMA20 3552.18 < EMA50 3562.55 (down), below EMA200, RSI 44.9
+2026-11-25 07:00:00,908 INFO Scan: no signal - close 3549.10, EMA20 3551.89 < EMA50 3562.02 (down), below EMA200, RSI 46.0
+2026-11-25 07:15:00,871 INFO Scan: no signal - close 3546.52, EMA20 3551.38 < EMA50 3561.41 (down), below EMA200, RSI 43.9
+2026-11-25 07:30:00,831 INFO Scan: no signal - close 3539.45, EMA20 3550.24 < EMA50 3560.55 (down), below EMA200, RSI 38.8
+2026-11-25 07:45:00,846 INFO Scan: no signal - close 3530.64, EMA20 3548.38 < EMA50 3559.38 (down), below EMA200, RSI 33.6
+2026-11-25 08:00:00,450 INFO Scan: no signal - close 3523.28, EMA20 3545.99 < EMA50 3557.96 (down), below EMA200, RSI 29.9
+2026-11-25 08:02:09,939 INFO SELL closed by TP: +169.15
+2026-11-25 08:15:01,508 INFO Scan: no signal - close 3525.21, EMA20 3544.01 < EMA50 3556.68 (down), below EMA200, RSI 32.0
+2026-11-25 08:30:00,471 INFO Scan: no signal - close 3526.34, EMA20 3542.33 < EMA50 3555.49 (down), below EMA200, RSI 33.3
+2026-11-25 08:45:01,542 INFO Scan: no signal - close 3521.68, EMA20 3540.36 < EMA50 3554.16 (down), below EMA200, RSI 30.7
+2026-11-25 09:00:00,605 INFO Scan: no signal - close 3516.17, EMA20 3538.05 < EMA50 3552.67 (down), below EMA200, RSI 28.0
+2026-11-25 09:15:00,412 INFO Scan: no signal - close 3520.02, EMA20 3536.34 < EMA50 3551.39 (down), below EMA200, RSI 32.5
+2026-11-25 09:30:00,385 INFO Scan: no signal - close 3522.14, EMA20 3534.99 < EMA50 3550.24 (down), below EMA200, RSI 34.9
+2026-11-25 09:45:01,315 INFO Scan: no signal - close 3521.92, EMA20 3533.74 < EMA50 3549.13 (down), below EMA200, RSI 34.8
+2026-11-25 10:00:00,229 INFO Scan: no signal - close 3523.49, EMA20 3532.77 < EMA50 3548.13 (down), below EMA200, RSI 36.7
+2026-11-25 10:15:01,241 INFO Scan: no signal - close 3522.48, EMA20 3531.79 < EMA50 3547.12 (down), below EMA200, RSI 35.9
+2026-11-25 10:30:00,411 INFO Scan: no signal - close 3531.94, EMA20 3531.80 < EMA50 3546.53 (down), below EMA200, RSI 46.7
+2026-11-25 10:45:01,083 INFO Scan: no signal - close 3536.66, EMA20 3532.26 < EMA50 3546.14 (down), below EMA200, RSI 51.1
+2026-11-25 11:00:01,109 INFO Scan: no signal - close 3533.96, EMA20 3532.43 < EMA50 3545.66 (down), below EMA200, RSI 48.6
+2026-11-25 11:15:03,280 INFO SELL signal: Placed automatically
+2026-11-25 11:15:03,281 INFO Placed SELL 0.07 lots @ 3531.364 (SL 3545.838, TP 3502.416)
+2026-11-25 11:30:01,083 INFO Scan: no signal - close 3524.85, EMA20 3531.62 < EMA50 3544.31 (down), below EMA200, RSI 41.0
+2026-11-25 11:45:01,073 INFO Scan: no signal - close 3527.80, EMA20 3531.26 < EMA50 3543.66 (down), below EMA200, RSI 44.1
+2026-11-25 12:00:01,029 INFO Scan: no signal - close 3530.21, EMA20 3531.16 < EMA50 3543.14 (down), below EMA200, RSI 46.6
+2026-11-25 12:15:00,995 INFO Scan: no signal - close 3533.61, EMA20 3531.39 < EMA50 3542.76 (down), below EMA200, RSI 50.0
+2026-11-25 12:30:01,108 INFO Scan: no signal - close 3530.18, EMA20 3531.27 < EMA50 3542.27 (down), below EMA200, RSI 46.8
+2026-11-25 12:45:01,067 INFO Scan: no signal - close 3530.09, EMA20 3531.16 < EMA50 3541.79 (down), below EMA200, RSI 46.7
+2026-11-25 13:00:01,018 INFO Scan: no signal - close 3531.95, EMA20 3531.24 < EMA50 3541.41 (down), below EMA200, RSI 48.7
+2026-11-25 13:00:30,648 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-25 13:00:30,684 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-25 13:15:00,871 INFO Scan: no signal - close 3527.12, EMA20 3530.84 < EMA50 3540.85 (down), below EMA200, RSI 44.0
+2026-11-25 13:30:01,076 INFO Scan: no signal - close 3518.43, EMA20 3529.66 < EMA50 3539.97 (down), below EMA200, RSI 37.0
+2026-11-25 13:45:00,882 INFO Scan: no signal - close 3510.63, EMA20 3527.85 < EMA50 3538.82 (down), below EMA200, RSI 32.0
+2026-11-25 13:58:55,756 INFO SELL closed by TP: +199.79
+2026-11-25 14:00:00,890 INFO Scan: no signal - close 3490.67, EMA20 3524.31 < EMA50 3536.93 (down), below EMA200, RSI 23.4
+2026-11-25 14:15:00,839 INFO Scan: no signal - close 3514.34, EMA20 3523.36 < EMA50 3536.04 (down), below EMA200, RSI 43.0
+2026-11-25 14:30:00,834 INFO Scan: no signal - close 3522.54, EMA20 3523.28 < EMA50 3535.51 (down), below EMA200, RSI 48.0
+2026-11-25 14:45:00,800 INFO Scan: no signal - close 3522.79, EMA20 3523.23 < EMA50 3535.01 (down), below EMA200, RSI 48.1
+2026-11-25 15:00:00,645 INFO Scan: no signal - close 3521.39, EMA20 3523.06 < EMA50 3534.48 (down), below EMA200, RSI 47.3
+2026-11-25 15:15:00,675 INFO Scan: no signal - close 3511.90, EMA20 3522.00 < EMA50 3533.59 (down), below EMA200, RSI 42.1
+2026-11-25 15:30:00,528 INFO Scan: no signal - close 3508.59, EMA20 3520.72 < EMA50 3532.61 (down), below EMA200, RSI 40.4
+2026-11-25 15:45:00,532 INFO Scan: no signal - close 3476.45, EMA20 3516.50 < EMA50 3530.41 (down), below EMA200, RSI 28.6
+2026-11-25 16:00:00,538 INFO Scan: no signal - close 3476.47, EMA20 3512.69 < EMA50 3528.30 (down), below EMA200, RSI 28.6
+2026-11-25 16:15:00,703 INFO Scan: no signal - close 3483.13, EMA20 3509.88 < EMA50 3526.52 (down), below EMA200, RSI 33.3
+2026-11-25 16:30:00,709 INFO Scan: no signal - close 3470.68, EMA20 3506.14 < EMA50 3524.33 (down), below EMA200, RSI 29.4
+2026-11-25 16:45:00,719 INFO Scan: no signal - close 3455.85, EMA20 3501.35 < EMA50 3521.65 (down), below EMA200, RSI 25.6
+2026-11-25 17:00:00,604 INFO Scan: no signal - close 3472.10, EMA20 3498.57 < EMA50 3519.71 (down), below EMA200, RSI 35.5
+2026-11-25 17:15:00,734 INFO Scan: no signal - close 3462.07, EMA20 3495.09 < EMA50 3517.45 (down), below EMA200, RSI 32.6
+2026-11-25 17:30:00,479 INFO Scan: no signal - close 3435.97, EMA20 3489.46 < EMA50 3514.25 (down), below EMA200, RSI 26.5
+2026-11-25 17:45:00,343 INFO Scan: no signal - close 3443.04, EMA20 3485.04 < EMA50 3511.46 (down), below EMA200, RSI 30.3
+2026-11-25 18:00:00,552 INFO Scan: no signal - close 3445.76, EMA20 3481.30 < EMA50 3508.88 (down), below EMA200, RSI 31.8
+2026-11-25 18:15:00,476 INFO Scan: no signal - close 3453.02, EMA20 3478.61 < EMA50 3506.69 (down), below EMA200, RSI 35.6
+2026-11-25 18:30:00,341 INFO Scan: no signal - close 3462.30, EMA20 3477.05 < EMA50 3504.95 (down), below EMA200, RSI 40.3
+2026-11-25 18:45:01,344 INFO Scan: no signal - close 3452.66, EMA20 3474.73 < EMA50 3502.90 (down), below EMA200, RSI 37.3
+2026-11-25 19:00:01,468 INFO Scan: no signal - close 3467.63, EMA20 3474.05 < EMA50 3501.52 (down), below EMA200, RSI 44.2
+2026-11-25 19:00:44,185 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-25 19:00:44,321 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-25 19:15:00,225 INFO Scan: no signal - close 3492.91, EMA20 3475.85 < EMA50 3501.18 (down), below EMA200, RSI 53.6
+2026-11-25 19:30:00,118 INFO Scan: no signal - close 3500.26, EMA20 3478.17 < EMA50 3501.14 (down), below EMA200, RSI 55.9
+2026-11-25 19:45:00,233 INFO Scan: no signal - close 3507.75, EMA20 3480.99 < EMA50 3501.40 (down), below EMA200, RSI 58.2
+2026-11-25 20:00:01,228 INFO Scan: no signal - close 3514.87, EMA20 3484.22 < EMA50 3501.93 (down), below EMA200, RSI 60.3
+2026-11-25 20:15:01,272 INFO Scan: no signal - close 3528.13, EMA20 3488.40 < EMA50 3502.96 (down), below EMA200, RSI 64.0
+2026-11-25 20:30:01,216 INFO Scan: no signal - close 3540.16, EMA20 3493.33 < EMA50 3504.42 (down), below EMA200, RSI 67.0
+2026-11-25 20:45:01,145 INFO Scan: no signal - close 3539.54, EMA20 3497.73 < EMA50 3505.79 (down), below EMA200, RSI 66.7
+2026-11-25 21:00:01,255 INFO Scan: no signal - close 3537.49, EMA20 3501.52 < EMA50 3507.04 (down), below EMA200, RSI 65.6
+2026-11-25 21:15:01,111 INFO Scan: no signal - close 3548.71, EMA20 3506.01 < EMA50 3508.67 (down), below EMA200, RSI 68.6
+2026-11-25 22:39:06,773 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63573)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+2026-11-25 22:39:18,403 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-25 22:39:18,599 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-25 22:39:29,494 INFO Scan: no signal - close 3584.13, EMA20 3526.97 > EMA50 3517.62 (up), above EMA200, RSI 73.5
+2026-11-25 22:45:00,555 INFO Scan: no signal - close 3571.94, EMA20 3531.26 > EMA50 3519.75 (up), above EMA200, RSI 67.4
+2026-11-25 23:00:00,640 INFO Scan: no signal - close 3574.39, EMA20 3535.37 > EMA50 3521.90 (up), above EMA200, RSI 68.0
+2026-11-25 23:15:00,625 INFO Scan: no signal - close 3571.75, EMA20 3538.83 > EMA50 3523.85 (up), above EMA200, RSI 66.6
+2026-11-25 23:30:00,642 INFO Scan: no signal - close 3579.94, EMA20 3542.75 > EMA50 3526.05 (up), above EMA200, RSI 68.7
+2026-11-25 23:45:01,556 INFO Scan: no signal - close 3577.26, EMA20 3546.03 > EMA50 3528.06 (up), above EMA200, RSI 67.2
+2026-11-26 00:00:01,350 INFO Scan: no signal - close 3589.17, EMA20 3550.14 > EMA50 3530.46 (up), above EMA200, RSI 70.3
+2026-11-26 00:15:02,313 INFO Scan: no signal - close 3587.09, EMA20 3553.66 > EMA50 3532.68 (up), above EMA200, RSI 69.1
+2026-11-26 00:30:01,185 INFO Scan: no signal - close 3586.58, EMA20 3556.80 > EMA50 3534.79 (up), above EMA200, RSI 68.8
+2026-11-26 00:45:01,339 INFO Scan: no signal - close 3587.34, EMA20 3559.71 > EMA50 3536.85 (up), above EMA200, RSI 69.0
+2026-11-26 01:00:31,292 INFO Scan: no signal - close 3586.07, EMA20 3562.22 > EMA50 3538.78 (up), above EMA200, RSI 68.1
+2026-11-26 01:15:01,036 INFO Scan: no signal - close 3571.08, EMA20 3563.06 > EMA50 3540.05 (up), above EMA200, RSI 58.5
+2026-11-26 01:20:47,068 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 01:20:47,285 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 01:21:18,051 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 01:30:01,161 INFO Scan: no signal - close 3570.48, EMA20 3563.77 > EMA50 3541.24 (up), above EMA200, RSI 58.2
+2026-11-26 01:45:01,244 INFO Scan: no signal - close 3584.30, EMA20 3565.72 > EMA50 3542.93 (up), above EMA200, RSI 63.6
+2026-11-26 02:00:01,146 INFO Scan: no signal - close 3576.47, EMA20 3566.75 > EMA50 3544.25 (up), above EMA200, RSI 58.9
+2026-11-26 02:15:01,204 INFO Scan: no signal - close 3576.38, EMA20 3567.66 > EMA50 3545.51 (up), above EMA200, RSI 58.9
+2026-11-26 02:30:01,152 INFO Scan: no signal - close 3570.92, EMA20 3567.97 > EMA50 3546.50 (up), above EMA200, RSI 55.6
+2026-11-26 02:45:00,955 INFO Scan: no signal - close 3572.96, EMA20 3568.45 > EMA50 3547.54 (up), above EMA200, RSI 56.5
+2026-11-26 03:00:00,970 INFO Scan: no signal - close 3562.71, EMA20 3567.90 > EMA50 3548.14 (up), above EMA200, RSI 50.5
+2026-11-26 03:15:00,934 INFO Scan: no signal - close 3578.30, EMA20 3568.89 > EMA50 3549.32 (up), above EMA200, RSI 57.9
+2026-11-26 03:30:01,085 INFO Scan: no signal - close 3568.47, EMA20 3568.85 > EMA50 3550.07 (up), above EMA200, RSI 52.6
+2026-11-26 03:45:00,840 INFO Scan: no signal - close 3557.77, EMA20 3567.80 > EMA50 3550.37 (up), below EMA200, RSI 47.4
+2026-11-26 04:00:00,890 INFO Scan: no signal - close 3570.21, EMA20 3568.03 > EMA50 3551.15 (up), above EMA200, RSI 53.2
+2026-11-26 04:15:00,833 INFO Scan: no signal - close 3584.23, EMA20 3569.57 > EMA50 3552.45 (up), above EMA200, RSI 58.6
+2026-11-26 04:30:00,990 INFO Scan: no signal - close 3585.62, EMA20 3571.10 > EMA50 3553.75 (up), above EMA200, RSI 59.1
+2026-11-26 04:45:00,739 INFO Scan: no signal - close 3604.96, EMA20 3574.32 > EMA50 3555.76 (up), above EMA200, RSI 65.5
+2026-11-26 05:00:00,671 INFO Scan: no signal - close 3588.71, EMA20 3575.69 > EMA50 3557.05 (up), above EMA200, RSI 57.4
+2026-11-26 05:15:00,683 INFO Scan: no signal - close 3583.95, EMA20 3576.48 > EMA50 3558.10 (up), above EMA200, RSI 55.2
+2026-11-26 05:30:00,856 INFO Scan: no signal - close 3576.54, EMA20 3576.49 > EMA50 3558.83 (up), above EMA200, RSI 52.0
+2026-11-26 05:45:00,644 INFO Scan: no signal - close 3580.71, EMA20 3576.89 > EMA50 3559.68 (up), above EMA200, RSI 53.6
+2026-11-26 06:00:00,636 INFO Scan: no signal - close 3575.21, EMA20 3576.73 > EMA50 3560.29 (up), above EMA200, RSI 51.1
+2026-11-26 06:15:03,947 INFO BUY signal: Placed automatically
+2026-11-26 06:15:03,949 INFO Placed BUY 0.05 lots @ 3586.788 (SL 3565.961, TP 3628.442)
+2026-11-26 06:30:00,730 INFO Scan: no signal - close 3590.45, EMA20 3578.86 > EMA50 3562.46 (up), above EMA200, RSI 57.2
+2026-11-26 06:45:00,691 INFO Scan: no signal - close 3599.70, EMA20 3580.84 > EMA50 3563.92 (up), above EMA200, RSI 60.6
+2026-11-26 07:00:01,671 INFO Scan: no signal - close 3594.10, EMA20 3582.11 > EMA50 3565.10 (up), above EMA200, RSI 57.6
+2026-11-26 07:15:00,400 INFO Scan: no signal - close 3591.71, EMA20 3583.02 > EMA50 3566.14 (up), above EMA200, RSI 56.4
+2026-11-26 07:21:33,347 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 07:21:33,395 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 07:30:00,510 INFO Scan: no signal - close 3596.76, EMA20 3584.33 > EMA50 3567.34 (up), above EMA200, RSI 58.5
+2026-11-26 07:45:00,578 INFO Scan: no signal - close 3587.06, EMA20 3584.59 > EMA50 3568.12 (up), above EMA200, RSI 53.2
+2026-11-26 08:00:01,480 INFO Scan: no signal - close 3580.19, EMA20 3584.17 > EMA50 3568.59 (up), above EMA200, RSI 49.8
+2026-11-26 08:15:00,477 INFO Scan: no signal - close 3569.89, EMA20 3582.81 > EMA50 3568.64 (up), above EMA200, RSI 45.1
+2026-11-26 08:16:03,269 INFO BUY closed by SL: -103.20
+2026-11-26 08:30:00,325 INFO Scan: no signal - close 3571.59, EMA20 3581.74 > EMA50 3568.76 (up), above EMA200, RSI 46.0
+2026-11-26 08:45:01,447 INFO Scan: no signal - close 3566.86, EMA20 3580.32 > EMA50 3568.68 (up), above EMA200, RSI 43.8
+2026-11-26 09:00:00,636 INFO Scan: no signal - close 3569.14, EMA20 3579.26 > EMA50 3568.70 (up), above EMA200, RSI 45.2
+2026-11-26 09:15:01,325 INFO Scan: no signal - close 3569.21, EMA20 3578.30 > EMA50 3568.72 (up), above EMA200, RSI 45.2
+2026-11-26 09:30:01,367 INFO Scan: no signal - close 3570.43, EMA20 3577.55 > EMA50 3568.79 (up), above EMA200, RSI 46.0
+2026-11-26 09:39:25,216 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:39:25,222 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:39:56,213 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:40:26,215 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:40:30,180 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:40:57,213 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:41:27,213 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:41:35,226 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:41:57,214 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:42:28,227 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:42:40,264 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:42:59,213 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:43:29,214 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:43:45,190 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:44:00,208 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:44:30,211 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:44:49,690 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:45:01,209 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:45:31,210 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:45:54,484 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:46:02,209 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:46:33,209 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:46:59,416 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:47:04,206 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:47:34,206 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:48:03,735 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:48:05,205 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:48:35,206 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:49:06,205 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:49:08,179 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:49:37,205 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:50:08,200 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:50:12,732 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:50:38,204 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:51:08,205 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:51:17,075 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:51:39,204 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:52:10,196 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:52:21,779 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:52:40,201 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:53:11,198 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:53:26,862 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:53:41,200 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:54:11,200 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:54:32,315 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:54:42,198 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:55:12,199 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:55:37,050 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:55:43,193 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:56:13,198 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:56:42,168 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:56:44,197 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:57:15,196 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:57:46,195 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:57:47,258 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:58:17,194 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:58:48,194 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:58:52,210 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 09:59:19,194 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:59:50,192 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 09:59:57,204 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:00:21,192 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:00:52,192 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:01:02,454 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:01:23,191 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:01:54,190 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:02:07,055 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:02:25,188 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:02:55,189 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:03:11,453 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:03:26,186 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:03:56,188 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:04:16,258 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:04:27,184 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:04:57,186 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:05:20,904 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:05:28,186 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:05:59,186 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:06:25,613 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:06:30,185 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:07:01,185 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:07:30,509 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:07:32,184 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:08:03,182 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:08:34,180 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:08:35,104 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:09:05,178 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:09:35,181 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:09:40,153 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:10:06,180 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:10:36,181 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:10:45,152 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:11:07,179 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:11:38,178 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:11:50,347 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:12:08,179 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:12:39,177 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:12:55,404 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:13:10,176 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:13:41,176 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:14:00,342 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:14:12,175 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:14:42,176 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:15:05,114 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:15:13,173 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:15:43,173 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:16:10,092 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:16:14,174 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:16:45,172 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:17:14,936 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:17:16,171 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:17:46,172 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:18:17,171 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:18:19,592 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:18:48,170 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:19:19,169 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:19:24,694 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:19:50,168 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:20:20,168 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:20:29,345 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:20:51,167 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:21:22,166 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:21:33,692 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:21:53,166 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:22:23,166 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:22:38,391 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:22:54,166 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:23:25,164 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:23:43,384 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:23:55,164 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:24:26,164 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:24:48,132 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:24:57,157 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:25:27,162 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:25:52,920 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:25:57,162 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:26:28,160 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:26:57,575 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:26:58,160 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:27:29,160 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:27:59,162 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:28:02,580 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:28:30,159 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:29:01,156 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:29:07,225 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:29:32,156 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:30:03,157 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:30:11,953 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:30:34,155 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:31:05,156 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:31:17,076 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:31:36,154 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:32:07,151 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:32:22,082 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:32:37,153 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:33:08,152 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:33:27,131 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:33:39,151 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:34:10,151 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:34:32,072 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:34:41,151 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:35:12,149 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:35:36,676 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:35:42,149 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:36:13,147 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:36:41,675 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:36:43,150 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:37:14,147 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:37:45,146 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:37:46,364 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:38:16,146 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:38:47,144 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:38:50,674 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:39:18,144 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:39:49,143 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:39:55,033 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:40:19,144 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:40:50,142 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:41:00,063 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:41:20,142 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:41:51,143 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:42:05,052 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:42:22,142 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:42:53,138 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:43:10,114 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:43:23,140 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:43:54,139 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:44:15,109 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:44:24,139 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:44:55,140 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:45:19,717 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:45:26,138 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:45:57,139 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:46:24,459 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:46:28,137 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:46:59,136 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:47:29,006 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:47:30,133 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:48:00,136 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:48:30,137 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:48:33,708 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:49:01,131 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:49:31,133 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:49:38,387 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:50:02,133 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:50:33,131 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:50:42,854 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:51:03,132 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:51:34,131 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:51:47,984 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:52:05,137 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:52:36,129 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:52:53,107 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:53:07,128 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:53:38,126 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:53:58,601 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:54:08,127 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:54:39,125 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:55:03,288 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:55:10,125 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:55:41,122 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:56:08,430 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:56:11,125 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:56:42,125 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:57:13,124 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:57:13,546 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:57:44,120 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:58:14,123 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:58:18,651 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:58:45,123 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:59:16,122 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 10:59:23,696 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 10:59:47,118 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:00:17,120 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:00:29,094 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 11:00:48,119 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:01:19,120 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:01:34,040 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 11:01:50,116 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:02:20,118 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:02:39,093 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 11:02:51,118 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:03:22,114 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:03:43,644 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 11:03:52,116 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:04:23,115 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:04:48,277 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 11:04:53,115 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:05:24,113 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:05:52,938 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 11:05:55,113 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:06:25,113 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:06:55,113 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:06:57,641 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 11:07:26,178 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:07:57,140 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 11:08:02,203 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 11:08:07,507 INFO Scan: no signal - close 3572.35, EMA20 3573.32 > EMA50 3568.63 (up), above EMA200, RSI 49.0
+2026-11-26 11:15:01,204 INFO Scan: no signal - close 3572.01, EMA20 3573.20 > EMA50 3568.77 (up), above EMA200, RSI 48.7
+2026-11-26 11:30:01,307 INFO Scan: no signal - close 3571.59, EMA20 3573.05 > EMA50 3568.88 (up), above EMA200, RSI 48.4
+2026-11-26 11:45:03,310 INFO BUY signal: Placed automatically
+2026-11-26 11:45:03,356 INFO Placed BUY 0.07 lots @ 3576.514 (SL 3562.836, TP 3603.87)
+2026-11-26 12:00:01,341 INFO Scan: no signal - close 3574.63, EMA20 3573.46 > EMA50 3569.38 (up), above EMA200, RSI 51.0
+2026-11-26 12:15:01,085 INFO Scan: no signal - close 3566.06, EMA20 3572.76 > EMA50 3569.25 (up), above EMA200, RSI 43.8
+2026-11-26 12:16:54,837 INFO BUY closed by SL: -94.73
+2026-11-26 12:30:01,008 INFO Scan: no signal - close 3561.83, EMA20 3571.72 > EMA50 3568.96 (up), below EMA200, RSI 40.7
+2026-11-26 12:45:00,980 INFO Scan: no signal - close 3554.94, EMA20 3570.12 > EMA50 3568.41 (up), below EMA200, RSI 36.2
+2026-11-26 13:00:01,148 INFO Scan: no signal - close 3555.55, EMA20 3568.73 > EMA50 3567.90 (up), below EMA200, RSI 36.9
+2026-11-26 13:15:01,002 INFO Scan: no signal - close 3566.79, EMA20 3568.55 > EMA50 3567.86 (up), above EMA200, RSI 47.6
+2026-11-26 13:30:01,025 INFO Scan: no signal - close 3566.38, EMA20 3568.34 > EMA50 3567.80 (up), above EMA200, RSI 47.3
+2026-11-26 13:45:01,065 INFO Scan: no signal - close 3565.08, EMA20 3568.03 > EMA50 3567.69 (up), above EMA200, RSI 46.3
+2026-11-26 14:00:01,069 INFO Scan: no signal - close 3566.86, EMA20 3567.92 > EMA50 3567.66 (up), above EMA200, RSI 48.0
+2026-11-26 14:03:21,990 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 14:03:22,135 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-26 14:03:52,978 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-26 14:15:02,912 INFO BUY signal: Placed automatically
+2026-11-26 14:15:02,912 INFO Placed BUY 0.08 lots @ 3568.757 (SL 3555.994, TP 3594.284)
+2026-11-26 14:30:00,604 INFO Scan: no signal - close 3567.89, EMA20 3567.96 > EMA50 3567.70 (up), above EMA200, RSI 48.9
+2026-11-26 14:45:00,767 INFO Scan: no signal - close 3569.94, EMA20 3568.15 > EMA50 3567.79 (up), above EMA200, RSI 51.1
+2026-11-26 15:00:00,610 INFO Scan: no signal - close 3568.59, EMA20 3568.19 > EMA50 3567.82 (up), above EMA200, RSI 49.6
+2026-11-26 15:15:00,739 INFO Scan: no signal - close 3564.50, EMA20 3567.84 > EMA50 3567.69 (up), above EMA200, RSI 45.3
+2026-11-26 15:30:00,694 INFO Scan: no signal - close 3570.01, EMA20 3568.05 > EMA50 3567.78 (up), above EMA200, RSI 51.4
+2026-11-26 15:45:00,732 INFO Scan: no signal - close 3569.12, EMA20 3568.15 > EMA50 3567.83 (up), above EMA200, RSI 50.4
+2026-11-26 16:00:00,564 INFO Scan: no signal - close 3571.79, EMA20 3568.50 > EMA50 3567.99 (up), above EMA200, RSI 53.3
+2026-11-26 16:15:00,708 INFO Scan: no signal - close 3574.67, EMA20 3569.08 > EMA50 3568.25 (up), above EMA200, RSI 56.2
+2026-11-26 16:30:00,790 INFO Scan: no signal - close 3574.40, EMA20 3569.59 > EMA50 3568.49 (up), above EMA200, RSI 55.9
+2026-11-26 16:45:01,259 INFO Scan: no signal - close 3578.93, EMA20 3570.48 > EMA50 3568.90 (up), above EMA200, RSI 60.4
+2026-11-26 17:00:00,588 INFO Scan: no signal - close 3581.59, EMA20 3571.54 > EMA50 3569.40 (up), above EMA200, RSI 62.8
+2026-11-26 17:15:00,510 INFO Scan: no signal - close 3576.04, EMA20 3571.97 > EMA50 3569.66 (up), above EMA200, RSI 55.3
+2026-11-26 17:30:01,503 INFO Scan: no signal - close 3574.37, EMA20 3572.19 > EMA50 3569.84 (up), above EMA200, RSI 53.2
+2026-11-26 17:45:01,400 INFO Scan: no signal - close 3571.43, EMA20 3572.12 > EMA50 3569.91 (up), above EMA200, RSI 49.7
+2026-11-26 18:00:03,367 INFO BUY signal: Placed automatically
+2026-11-26 18:00:03,369 INFO Placed BUY 0.08 lots @ 3574.098 (SL 3562.682, TP 3596.93)
+2026-11-26 18:15:01,196 INFO Scan: no signal - close 3576.49, EMA20 3572.65 > EMA50 3570.29 (up), above EMA200, RSI 55.4
+2026-11-26 18:30:01,196 INFO Scan: no signal - close 3572.02, EMA20 3572.59 > EMA50 3570.36 (up), above EMA200, RSI 49.8
+2026-11-26 18:45:00,929 INFO Scan: no signal - close 3573.76, EMA20 3572.70 > EMA50 3570.49 (up), above EMA200, RSI 51.9
+2026-11-26 19:00:01,144 INFO Scan: no signal - close 3571.95, EMA20 3572.63 > EMA50 3570.55 (up), above EMA200, RSI 49.6
+2026-11-26 19:15:00,836 INFO Scan: no signal - close 3570.39, EMA20 3572.41 > EMA50 3570.55 (up), above EMA200, RSI 47.7
+2026-11-26 19:30:00,966 INFO Scan: no signal - close 3568.39, EMA20 3572.03 > EMA50 3570.46 (up), above EMA200, RSI 45.3
+2026-11-26 19:45:00,822 INFO Scan: no signal - close 3565.68, EMA20 3571.43 > EMA50 3570.27 (up), above EMA200, RSI 42.2
+2026-11-26 20:00:01,852 INFO Scan: no signal - close 3567.37, EMA20 3571.04 > EMA50 3570.16 (up), above EMA200, RSI 44.7
+2026-11-26 20:15:01,001 INFO Scan: no signal - close 3566.34, EMA20 3570.59 > EMA50 3570.01 (up), above EMA200, RSI 43.5
+2026-11-26 20:30:00,802 INFO Scan: no signal - close 3568.30, EMA20 3570.37 > EMA50 3569.94 (up), above EMA200, RSI 46.5
+2026-11-26 20:45:00,968 INFO Scan: no signal - close 3568.42, EMA20 3570.19 > EMA50 3569.88 (up), above EMA200, RSI 46.8
+2026-11-26 21:00:00,762 INFO Scan: no signal - close 3568.30, EMA20 3570.01 > EMA50 3569.82 (up), above EMA200, RSI 46.6
+2026-11-26 21:15:00,872 INFO Scan: no signal - close 3566.97, EMA20 3569.72 > EMA50 3569.71 (up), above EMA200, RSI 44.5
+2026-11-26 21:30:00,718 INFO Scan: no signal - close 3566.60, EMA20 3569.42 < EMA50 3569.59 (down), above EMA200, RSI 44.0
+2026-11-26 21:45:00,617 INFO Scan: no signal - close 3566.90, EMA20 3569.18 < EMA50 3569.48 (down), above EMA200, RSI 44.6
+2026-11-26 22:00:00,563 INFO Scan: no signal - close 3567.08, EMA20 3568.98 < EMA50 3569.39 (down), above EMA200, RSI 45.0
+2026-11-26 22:16:02,478 INFO Scan: no signal - close 3567.14, EMA20 3568.81 < EMA50 3569.30 (down), above EMA200, RSI 45.1
+2026-11-26 22:32:08,695 INFO Scan: no signal - close 3567.24, EMA20 3568.66 < EMA50 3569.22 (down), above EMA200, RSI 45.4
+2026-11-26 22:47:23,543 INFO Scan: no signal - close 3567.11, EMA20 3568.51 < EMA50 3569.14 (down), above EMA200, RSI 45.1
+2026-11-26 23:00:21,296 INFO Scan: no signal - close 3567.17, EMA20 3568.38 < EMA50 3569.06 (down), above EMA200, RSI 45.3
+2026-11-26 23:17:01,317 INFO Scan: no signal - close 3567.18, EMA20 3568.27 < EMA50 3568.99 (down), above EMA200, RSI 45.3
+2026-11-26 23:30:22,341 INFO Scan: no signal - close 3567.20, EMA20 3568.17 < EMA50 3568.92 (down), above EMA200, RSI 45.4
+2026-11-26 23:50:20,467 INFO Scan: no signal - close 3567.08, EMA20 3568.06 < EMA50 3568.84 (down), above EMA200, RSI 45.0
+2026-11-27 00:00:01,528 INFO Scan: no signal - close 3567.15, EMA20 3567.98 < EMA50 3568.78 (down), above EMA200, RSI 45.3
+2026-11-27 00:43:20,604 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-27 00:43:23,223 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 00:43:26,543 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 01:00:01,820 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-27 01:00:07,445 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 01:00:08,382 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 01:00:29,693 INFO Bot turned OFF. Open trades keep their SL/TP.
+2026-11-27 01:00:29,728 INFO BUY closed by SL: -92.77
+2026-11-27 01:00:34,671 ERROR Data refresh failed: MT5 terminal is disconnected.
+2026-11-27 01:00:36,741 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 01:00:42,190 INFO Scan: no signal - close 3563.40, EMA20 3566.87 < EMA50 3568.17 (down), below EMA200, RSI 35.8
+2026-11-27 01:15:00,573 INFO Scan: no signal - close 3565.98, EMA20 3566.78 < EMA50 3568.08 (down), above EMA200, RSI 45.6
+2026-11-27 01:30:00,638 INFO Scan: no signal - close 3566.57, EMA20 3566.76 < EMA50 3568.02 (down), above EMA200, RSI 47.6
+2026-11-27 01:45:00,616 INFO Scan: no signal - close 3567.32, EMA20 3566.82 < EMA50 3567.99 (down), above EMA200, RSI 50.1
+2026-11-27 02:00:01,584 INFO Scan: no signal - close 3568.08, EMA20 3566.94 < EMA50 3568.00 (down), above EMA200, RSI 52.6
+2026-11-27 02:15:01,597 INFO Scan: no signal - close 3567.04, EMA20 3566.95 < EMA50 3567.96 (down), above EMA200, RSI 49.0
+2026-11-27 02:30:00,342 INFO Scan: no signal - close 3567.06, EMA20 3566.96 < EMA50 3567.93 (down), above EMA200, RSI 49.1
+2026-11-27 02:45:00,331 INFO Scan: no signal - close 3565.69, EMA20 3566.84 < EMA50 3567.84 (down), below EMA200, RSI 44.5
+2026-11-27 03:00:00,583 INFO Scan: no signal - close 3561.02, EMA20 3566.28 < EMA50 3567.57 (down), below EMA200, RSI 33.1
+2026-11-27 03:15:01,418 INFO Scan: no signal - close 3569.73, EMA20 3566.61 < EMA50 3567.66 (down), above EMA200, RSI 55.8
+2026-11-27 03:30:00,247 INFO Scan: no signal - close 3576.05, EMA20 3567.51 < EMA50 3567.98 (down), above EMA200, RSI 65.1
+2026-11-27 03:45:01,116 INFO Scan: no signal - close 3572.27, EMA20 3567.96 < EMA50 3568.15 (down), above EMA200, RSI 57.3
+2026-11-27 03:59:49,892 INFO BUY closed by TP: +202.93
+2026-11-27 04:00:00,152 INFO Scan: no signal - close 3594.03, EMA20 3570.45 > EMA50 3569.17 (up), above EMA200, RSI 75.5
+2026-11-27 04:15:01,351 INFO Scan: no signal - close 3614.81, EMA20 3574.67 > EMA50 3570.96 (up), above EMA200, RSI 82.9
+2026-11-27 04:30:01,247 INFO Scan: no signal - close 3616.10, EMA20 3578.62 > EMA50 3572.73 (up), above EMA200, RSI 83.3
+2026-11-27 04:45:01,113 INFO Scan: no signal - close 3627.01, EMA20 3583.23 > EMA50 3574.86 (up), above EMA200, RSI 85.8
+2026-11-27 05:00:01,287 INFO Scan: no signal - close 3622.74, EMA20 3586.99 > EMA50 3576.73 (up), above EMA200, RSI 80.6
+2026-11-27 05:15:01,010 INFO Scan: no signal - close 3628.47, EMA20 3590.94 > EMA50 3578.76 (up), above EMA200, RSI 82.2
+2026-11-27 05:30:01,266 INFO Scan: no signal - close 3625.31, EMA20 3594.21 > EMA50 3580.59 (up), above EMA200, RSI 78.4
+2026-11-27 05:45:01,185 INFO Scan: no signal - close 3630.15, EMA20 3597.63 > EMA50 3582.53 (up), above EMA200, RSI 79.9
+2026-11-27 06:00:00,921 INFO Scan: no signal - close 3629.53, EMA20 3600.67 > EMA50 3584.37 (up), above EMA200, RSI 79.2
+2026-11-27 06:15:01,120 INFO Scan: no signal - close 3631.59, EMA20 3603.62 > EMA50 3586.23 (up), above EMA200, RSI 79.8
+2026-11-27 06:30:00,924 INFO Scan: no signal - close 3633.32, EMA20 3606.45 > EMA50 3588.07 (up), above EMA200, RSI 80.4
+2026-11-27 06:45:01,104 INFO Scan: no signal - close 3636.34, EMA20 3609.29 > EMA50 3589.97 (up), above EMA200, RSI 81.4
+2026-11-27 07:00:01,055 INFO Scan: no signal - close 3633.23, EMA20 3611.57 > EMA50 3591.66 (up), above EMA200, RSI 77.0
+2026-11-27 07:15:00,822 INFO Scan: no signal - close 3638.49, EMA20 3614.14 > EMA50 3593.50 (up), above EMA200, RSI 79.1
+2026-11-27 07:30:00,828 INFO Scan: no signal - close 3653.43, EMA20 3617.88 > EMA50 3595.85 (up), above EMA200, RSI 83.6
+2026-11-27 07:45:00,717 INFO Scan: no signal - close 3653.36, EMA20 3621.26 > EMA50 3598.10 (up), above EMA200, RSI 83.5
+2026-11-27 08:00:00,863 INFO Scan: no signal - close 3641.94, EMA20 3623.23 > EMA50 3599.82 (up), above EMA200, RSI 70.1
+2026-11-27 08:15:00,721 INFO Scan: no signal - close 3645.39, EMA20 3625.34 > EMA50 3601.61 (up), above EMA200, RSI 71.6
+2026-11-27 08:30:00,882 INFO Scan: no signal - close 3650.82, EMA20 3627.76 > EMA50 3603.54 (up), above EMA200, RSI 73.8
+2026-11-27 08:45:00,692 INFO Scan: no signal - close 3648.52, EMA20 3629.74 > EMA50 3605.30 (up), above EMA200, RSI 71.3
+2026-11-27 09:00:00,648 INFO Scan: no signal - close 3654.71, EMA20 3632.12 > EMA50 3607.24 (up), above EMA200, RSI 73.9
+2026-11-27 09:15:00,841 INFO Scan: no signal - close 3660.34, EMA20 3634.81 > EMA50 3609.32 (up), above EMA200, RSI 76.0
+2026-11-27 09:30:00,788 INFO Scan: no signal - close 3660.22, EMA20 3637.23 > EMA50 3611.32 (up), above EMA200, RSI 75.8
+2026-11-27 09:45:00,543 INFO Scan: no signal - close 3655.22, EMA20 3638.94 > EMA50 3613.04 (up), above EMA200, RSI 70.0
+2026-11-27 10:00:00,579 INFO Scan: no signal - close 3658.24, EMA20 3640.78 > EMA50 3614.81 (up), above EMA200, RSI 71.4
+2026-11-27 10:15:01,735 INFO Scan: no signal - close 3669.61, EMA20 3643.52 > EMA50 3616.96 (up), above EMA200, RSI 76.1
+2026-11-27 10:30:00,506 INFO Scan: no signal - close 3674.51, EMA20 3646.48 > EMA50 3619.22 (up), above EMA200, RSI 77.7
+2026-11-27 10:45:00,460 INFO Scan: no signal - close 3674.82, EMA20 3649.18 > EMA50 3621.40 (up), above EMA200, RSI 77.8
+2026-11-27 11:00:00,395 INFO Scan: no signal - close 3677.51, EMA20 3651.87 > EMA50 3623.60 (up), above EMA200, RSI 78.8
+2026-11-27 11:15:00,890 INFO Scan: no signal - close 3681.77, EMA20 3654.72 > EMA50 3625.88 (up), above EMA200, RSI 80.2
+2026-11-27 11:30:01,082 INFO Scan: no signal - close 3678.72, EMA20 3657.01 > EMA50 3627.95 (up), above EMA200, RSI 76.3
+2026-11-27 11:45:00,777 INFO Scan: no signal - close 3679.64, EMA20 3659.16 > EMA50 3629.98 (up), above EMA200, RSI 76.6
+2026-11-27 12:00:00,726 INFO Scan: no signal - close 3673.90, EMA20 3660.57 > EMA50 3631.70 (up), above EMA200, RSI 69.3
+2026-11-27 12:15:00,832 INFO Scan: no signal - close 3670.55, EMA20 3661.52 > EMA50 3633.23 (up), above EMA200, RSI 65.3
+2026-11-27 12:30:00,787 INFO Scan: no signal - close 3671.97, EMA20 3662.51 > EMA50 3634.75 (up), above EMA200, RSI 66.2
+2026-11-27 12:45:00,879 INFO Scan: no signal - close 3675.82, EMA20 3663.78 > EMA50 3636.36 (up), above EMA200, RSI 68.5
+2026-11-27 13:00:00,684 INFO Scan: no signal - close 3679.49, EMA20 3665.28 > EMA50 3638.05 (up), above EMA200, RSI 70.6
+2026-11-27 13:15:00,601 INFO Scan: no signal - close 3675.36, EMA20 3666.24 > EMA50 3639.51 (up), above EMA200, RSI 65.4
+2026-11-27 13:30:01,721 INFO Scan: no signal - close 3678.18, EMA20 3667.37 > EMA50 3641.03 (up), above EMA200, RSI 67.2
+2026-11-27 13:45:00,635 INFO Scan: no signal - close 3672.20, EMA20 3667.83 > EMA50 3642.25 (up), above EMA200, RSI 60.1
+2026-11-27 14:00:01,007 INFO Scan: no signal - close 3673.51, EMA20 3668.37 > EMA50 3643.48 (up), above EMA200, RSI 61.0
+2026-11-27 14:15:00,636 INFO Scan: no signal - close 3670.64, EMA20 3668.59 > EMA50 3644.54 (up), above EMA200, RSI 57.7
+2026-11-27 14:30:00,426 INFO Scan: no signal - close 3668.74, EMA20 3668.60 > EMA50 3645.49 (up), above EMA200, RSI 55.6
+2026-11-27 14:45:00,385 INFO Scan: no signal - close 3667.63, EMA20 3668.51 > EMA50 3646.36 (up), above EMA200, RSI 54.3
+2026-11-27 15:00:02,633 INFO BUY signal: Placed automatically
+2026-11-27 15:00:02,635 INFO Placed BUY 0.09 lots @ 3670.198 (SL 3658.922, TP 3692.749)
+2026-11-27 15:19:35,535 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-27 15:19:41,698 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 15:19:46,201 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 15:19:57,129 INFO Scan: no signal - close 3657.28, EMA20 3667.52 > EMA50 3647.66 (up), above EMA200, RSI 43.8
+2026-11-27 15:19:57,132 INFO BUY closed by SL: -89.70
+2026-11-27 15:30:01,043 INFO Scan: no signal - close 3647.96, EMA20 3665.66 > EMA50 3647.67 (up), above EMA200, RSI 37.1
+2026-11-27 15:45:00,972 INFO Scan: no signal - close 3642.75, EMA20 3663.48 > EMA50 3647.47 (up), above EMA200, RSI 34.0
+2026-11-27 15:47:59,111 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-27 15:48:00,487 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 15:48:04,823 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 16:00:00,165 INFO Scan: no signal - close 3644.11, EMA20 3661.63 > EMA50 3647.34 (up), above EMA200, RSI 35.5
+2026-11-27 16:08:34,032 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-27 16:08:36,496 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:08:40,683 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 16:09:06,548 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:52:09,139 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-27 16:52:09,190 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:52:14,592 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 16:52:21,463 INFO Scan: no signal - close 3636.28, EMA20 3654.96 > EMA50 3646.04 (up), above EMA200, RSI 32.9
+2026-11-27 16:54:13,527 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-27 16:54:14,653 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:54:18,845 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 16:54:44,705 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:55:14,706 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:55:23,074 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 16:55:44,710 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:56:14,719 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:56:27,709 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 16:56:45,709 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:57:16,707 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:57:32,530 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 16:57:46,707 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:58:16,708 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:58:36,795 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 16:58:46,711 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:59:17,715 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 16:59:40,961 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 16:59:48,711 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 17:00:19,709 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 17:00:45,189 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 17:00:49,709 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 17:01:19,721 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 17:01:49,230 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-27 17:01:54,556 INFO Scan: no signal - close 3637.05, EMA20 3653.25 > EMA50 3645.69 (up), above EMA200, RSI 33.9
+2026-11-27 17:01:57,658 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-27 17:14:58,760 INFO Scan: no signal - close 3631.15, EMA20 3651.15 > EMA50 3645.12 (up), above EMA200, RSI 30.4
+2026-11-27 17:29:58,832 INFO Scan: no signal - close 3628.80, EMA20 3649.02 > EMA50 3644.48 (up), above EMA200, RSI 29.1
+2026-11-27 17:44:58,752 INFO Scan: no signal - close 3631.46, EMA20 3647.34 > EMA50 3643.97 (up), above EMA200, RSI 32.6
+2026-11-27 17:59:58,807 INFO Scan: no signal - close 3627.28, EMA20 3645.43 > EMA50 3643.31 (up), above EMA200, RSI 30.1
+2026-11-27 18:14:58,714 INFO Scan: no signal - close 3620.78, EMA20 3643.09 > EMA50 3642.43 (up), above EMA200, RSI 26.7
+2026-11-27 18:29:58,891 INFO Scan: no signal - close 3625.81, EMA20 3641.44 < EMA50 3641.78 (down), above EMA200, RSI 33.0
+2026-11-27 18:44:58,691 INFO Scan: no signal - close 3630.39, EMA20 3640.39 < EMA50 3641.33 (down), above EMA200, RSI 38.2
+2026-11-27 18:59:58,575 INFO Scan: no signal - close 3634.24, EMA20 3639.80 < EMA50 3641.05 (down), above EMA200, RSI 42.3
+2026-11-27 19:14:58,640 INFO Scan: no signal - close 3634.05, EMA20 3639.25 < EMA50 3640.78 (down), above EMA200, RSI 42.1
+2026-11-27 19:29:58,852 INFO Scan: no signal - close 3640.13, EMA20 3639.34 < EMA50 3640.75 (down), above EMA200, RSI 48.3
+2026-11-27 19:44:58,626 INFO Scan: no signal - close 3632.87, EMA20 3638.72 < EMA50 3640.44 (down), above EMA200, RSI 42.5
+2026-11-27 20:00:00,506 INFO Scan: no signal - close 3648.12, EMA20 3639.62 < EMA50 3640.75 (down), above EMA200, RSI 54.9
+2026-11-27 20:15:00,664 INFO Scan: no signal - close 3647.36, EMA20 3640.35 < EMA50 3641.00 (down), above EMA200, RSI 54.2
+2026-11-27 20:30:01,479 INFO Scan: no signal - close 3641.04, EMA20 3640.42 < EMA50 3641.01 (down), above EMA200, RSI 49.2
+2026-11-27 20:45:01,412 INFO Scan: no signal - close 3642.29, EMA20 3640.60 < EMA50 3641.06 (down), above EMA200, RSI 50.2
+2026-11-27 21:00:01,385 INFO Scan: no signal - close 3641.30, EMA20 3640.66 < EMA50 3641.07 (down), above EMA200, RSI 49.4
+2026-11-27 21:15:00,341 INFO Scan: no signal - close 3643.43, EMA20 3640.93 < EMA50 3641.16 (down), above EMA200, RSI 51.2
+2026-11-27 21:30:01,518 INFO Scan: no signal - close 3643.89, EMA20 3641.21 < EMA50 3641.27 (down), above EMA200, RSI 51.6
+2026-11-27 21:45:03,416 INFO BUY signal: Placed automatically
+2026-11-27 21:45:03,421 INFO Placed BUY 0.07 lots @ 3654.094 (SL 3640.268, TP 3681.745)
+2026-11-27 22:00:02,243 INFO Scan: no signal - close 3653.79, EMA20 3643.51 > EMA50 3642.24 (up), above EMA200, RSI 59.4
+2026-11-27 22:15:02,364 INFO Scan: no signal - close 3653.95, EMA20 3644.50 > EMA50 3642.69 (up), above EMA200, RSI 59.5
+2026-11-27 22:30:01,289 INFO Scan: no signal - close 3653.96, EMA20 3645.40 > EMA50 3643.14 (up), above EMA200, RSI 59.5
+2026-11-27 22:45:03,180 INFO Scan: no signal - close 3653.84, EMA20 3646.21 > EMA50 3643.56 (up), above EMA200, RSI 59.4
+2026-11-27 23:00:00,521 INFO Scan: no signal - close 3653.76, EMA20 3646.93 > EMA50 3643.96 (up), above EMA200, RSI 59.3
+2026-11-27 23:15:01,414 INFO Scan: no signal - close 3653.77, EMA20 3647.58 > EMA50 3644.34 (up), above EMA200, RSI 59.3
+2026-11-27 23:30:01,336 INFO Scan: no signal - close 3654.00, EMA20 3648.19 > EMA50 3644.72 (up), above EMA200, RSI 59.5
+2026-11-27 23:58:01,301 INFO Scan: no signal - close 3653.89, EMA20 3648.73 > EMA50 3645.08 (up), above EMA200, RSI 59.3
+2026-11-28 00:00:01,065 INFO Scan: no signal - close 3653.67, EMA20 3649.20 > EMA50 3645.42 (up), above EMA200, RSI 58.9
+2026-11-28 00:15:01,156 INFO Scan: no signal - close 3656.43, EMA20 3649.89 > EMA50 3645.85 (up), above EMA200, RSI 62.4
+2026-11-28 00:30:01,013 INFO Scan: no signal - close 3658.56, EMA20 3650.72 > EMA50 3646.35 (up), above EMA200, RSI 64.9
+2026-11-28 00:45:01,021 INFO Scan: no signal - close 3658.16, EMA20 3651.43 > EMA50 3646.81 (up), above EMA200, RSI 64.0
+2026-11-28 01:00:01,205 INFO Scan: no signal - close 3657.54, EMA20 3652.01 > EMA50 3647.23 (up), above EMA200, RSI 62.7
+2026-11-28 01:15:01,192 INFO Scan: no signal - close 3658.04, EMA20 3652.58 > EMA50 3647.66 (up), above EMA200, RSI 63.3
+2026-11-28 01:30:02,182 INFO Scan: no signal - close 3660.75, EMA20 3653.36 > EMA50 3648.17 (up), above EMA200, RSI 66.9
+2026-11-28 01:45:01,022 INFO Scan: no signal - close 3658.60, EMA20 3653.86 > EMA50 3648.58 (up), above EMA200, RSI 61.8
+2026-11-28 02:00:01,989 INFO Scan: no signal - close 3659.82, EMA20 3654.43 > EMA50 3649.02 (up), above EMA200, RSI 63.5
+2026-11-28 02:15:02,911 INFO Scan: no signal - close 3661.40, EMA20 3655.09 > EMA50 3649.50 (up), above EMA200, RSI 65.6
+2026-11-28 02:41:40,905 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 02:41:42,207 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 02:43:35,339 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 02:43:37,383 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 02:44:40,320 INFO Scan: no signal - close 3660.93, EMA20 3655.65 > EMA50 3649.95 (up), above EMA200, RSI 64.4
+2026-11-28 02:44:41,166 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 02:44:41,465 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 02:45:44,299 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 02:45:44,570 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 02:46:51,346 INFO Scan: no signal - close 3661.52, EMA20 3656.21 > EMA50 3650.41 (up), above EMA200, RSI 65.3
+2026-11-28 02:46:52,251 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 02:46:52,304 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 02:47:56,078 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 02:47:56,331 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 02:49:02,236 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 02:49:02,218 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 02:50:07,158 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 02:50:07,184 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 02:51:11,085 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 02:51:11,332 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 02:52:16,045 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 02:52:17,108 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 02:53:21,350 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 02:53:22,020 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:20:25,309 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:20:25,711 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 03:23:06,729 INFO Scan: no signal - close 3654.92, EMA20 3656.32 > EMA50 3650.91 (up), above EMA200, RSI 50.0
+2026-11-28 03:23:07,186 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:23:07,437 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 03:24:11,348 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 03:24:12,053 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:25:17,093 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:25:17,333 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 03:26:22,360 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 03:26:23,050 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:27:27,094 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:27:27,336 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 03:28:33,051 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 03:28:34,025 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:29:39,037 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 03:29:40,182 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:30:47,039 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 03:30:48,220 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:31:52,355 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 03:31:53,030 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:32:59,143 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 03:32:59,144 INFO BUY signal: Skipped: Weekend - market closed
+2026-11-28 03:32:59,147 ERROR Data refresh failed: MT5 terminal is disconnected.
+2026-11-28 03:32:59,447 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:00:02,375 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:00:02,609 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:02:43,344 INFO Scan: no signal - close 3659.98, EMA20 3656.97 > EMA50 3651.80 (up), above EMA200, RSI 58.7
+2026-11-28 04:02:44,171 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:02:45,076 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:03:50,158 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:03:50,311 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:04:56,152 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:04:57,123 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:06:02,211 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:06:02,365 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:07:07,236 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:07:07,270 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:08:12,214 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:08:12,373 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:09:16,344 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 04:09:17,065 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:10:22,149 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:10:22,329 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:11:27,353 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 04:11:28,049 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:12:34,201 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:12:34,371 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:22:25,535 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 04:22:26,068 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:22:31,739 INFO Scan: no signal - close 3660.91, EMA20 3657.35 > EMA50 3652.15 (up), above EMA200, RSI 60.2
+2026-11-28 04:40:45,306 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 04:40:46,782 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:40:50,908 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:42:33,431 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 04:42:33,433 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:43:46,154 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 04:43:46,173 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 59771)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 04:44:55,456 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 04:45:01,650 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:46:09,893 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:46:09,977 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 04:47:24,263 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:47:24,705 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:48:40,860 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 04:48:41,156 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:49:52,967 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 04:49:53,136 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:51:07,021 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 04:51:07,045 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:51:12,623 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 04:52:23,934 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 04:52:23,991 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 05:02:47,070 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 05:02:47,088 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 05:02:52,680 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 05:03:17,464 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 05:03:55,762 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 05:03:55,915 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 05:04:01,409 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 05:05:02,362 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------2026-11-28 05:05:02,391 ERROR Loop error: MT5 terminal is disconnected.
+
+Exception occurred during processing of request from ('127.0.0.1', 59992)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+2026-11-28 05:05:35,636 INFO Scan: no signal - close 3664.23, EMA20 3659.06 > EMA50 3653.48 (up), above EMA200, RSI 63.1
+2026-11-28 05:57:34,222 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 05:57:35,086 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 05:57:40,994 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 06:02:47,467 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 06:02:47,579 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60111)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 06:03:58,487 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 06:03:58,535 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:05:10,489 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 06:05:10,618 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:06:22,006 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 06:06:22,158 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:07:36,080 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:07:36,144 ERROR Loop error: MT5 terminal is disconnected.
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60152)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 06:08:50,062 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 06:08:50,362 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:10:03,881 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 06:10:04,963 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:10:09,496 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 06:11:19,042 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:11:19,295 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 06:12:30,289 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 06:12:30,321 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:12:35,904 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 06:13:45,379 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:13:45,573 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 06:13:51,286 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 06:15:19,689 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60250)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 06:15:19,983 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 06:16:31,698 INFO Scan: no signal - close 3660.21, EMA20 3659.87 > EMA50 3654.88 (up), above EMA200, RSI 52.8
+2026-11-28 06:16:32,122 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:16:32,325 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 06:17:49,624 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:17:49,983 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 06:18:59,797 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:19:00,236 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 06:20:11,079 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:20:11,227 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 06:21:22,357 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 06:21:22,627 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 06:48:29,380 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 06:48:29,594 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 07:42:38,924 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 07:42:39,050 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 08:36:44,866 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 08:36:45,583 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 08:36:50,776 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 09:18:10,785 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 09:18:12,621 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 09:18:16,255 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 12:03:26,481 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 12:03:26,686 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 12:03:32,936 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 12:03:43,858 INFO Scan: no signal - close 3659.88, EMA20 3659.09 > EMA50 3657.44 (up), above EMA200, RSI 52.4
+2026-11-28 12:03:57,117 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 12:15:00,903 INFO Scan: no signal - close 3659.20, EMA20 3659.10 > EMA50 3657.51 (up), above EMA200, RSI 50.5
+2026-11-28 12:30:00,813 INFO Scan: no signal - close 3659.88, EMA20 3659.17 > EMA50 3657.61 (up), above EMA200, RSI 52.4
+2026-11-28 12:45:01,992 INFO Scan: no signal - close 3660.34, EMA20 3659.28 > EMA50 3657.71 (up), above EMA200, RSI 53.6
+2026-11-28 13:00:01,907 INFO Scan: no signal - close 3659.02, EMA20 3659.26 > EMA50 3657.76 (up), above EMA200, RSI 49.6
+2026-11-28 13:15:00,913 INFO Scan: no signal - close 3658.36, EMA20 3659.17 > EMA50 3657.79 (up), above EMA200, RSI 47.7
+2026-11-28 13:30:01,966 INFO Scan: no signal - close 3658.48, EMA20 3659.11 > EMA50 3657.81 (up), above EMA200, RSI 48.1
+2026-11-28 13:45:00,798 INFO Scan: no signal - close 3657.60, EMA20 3658.96 > EMA50 3657.81 (up), above EMA200, RSI 45.4
+2026-11-28 14:00:01,034 INFO Scan: no signal - close 3658.11, EMA20 3658.88 > EMA50 3657.82 (up), above EMA200, RSI 47.2
+2026-11-28 14:15:01,790 INFO Scan: no signal - close 3658.46, EMA20 3658.84 > EMA50 3657.84 (up), above EMA200, RSI 48.5
+2026-11-28 14:30:00,699 INFO Scan: no signal - close 3658.83, EMA20 3658.84 > EMA50 3657.88 (up), above EMA200, RSI 49.9
+2026-11-28 14:45:01,795 INFO BUY signal: Skipped: Weekend - market closed
+2026-11-28 15:00:00,694 INFO Scan: no signal - close 3659.39, EMA20 3658.92 > EMA50 3657.99 (up), above EMA200, RSI 52.1
+2026-11-28 15:15:00,707 INFO Scan: no signal - close 3658.72, EMA20 3658.90 > EMA50 3658.02 (up), above EMA200, RSI 49.2
+2026-11-28 15:30:00,564 INFO Scan: no signal - close 3658.51, EMA20 3658.86 > EMA50 3658.04 (up), above EMA200, RSI 48.3
+2026-11-28 15:45:00,916 INFO Scan: no signal - close 3654.16, EMA20 3658.42 > EMA50 3657.89 (up), above EMA200, RSI 34.3
+2026-11-28 16:00:01,501 INFO Scan: no signal - close 3653.44, EMA20 3657.94 > EMA50 3657.71 (up), above EMA200, RSI 32.6
+2026-11-28 16:46:44,031 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 16:46:48,106 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 16:50:04,068 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 16:50:04,332 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 16:51:10,329 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 16:51:11,440 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 16:52:15,076 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 16:52:15,327 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 16:53:20,124 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 16:53:20,356 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 16:54:25,334 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 16:54:27,608 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 16:55:29,329 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 16:55:30,840 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 16:56:36,367 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 16:56:38,188 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 16:57:41,339 INFO Scan: no signal - close 3655.90, EMA20 3657.29 < EMA50 3657.45 (down), above EMA200, RSI 44.5
+2026-11-28 16:57:42,166 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 16:57:42,411 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 16:58:47,160 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 16:58:47,224 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 16:59:53,150 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 16:59:53,233 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 17:00:57,128 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:00:57,344 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 17:02:03,320 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 17:02:04,011 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:03:08,059 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:03:08,351 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 17:04:13,138 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:04:13,524 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 17:05:18,366 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 17:05:19,065 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:06:23,120 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:06:23,343 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 17:07:29,013 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 17:07:29,067 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:08:34,138 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:08:34,368 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 17:08:39,899 INFO Scan: no signal - close 3656.31, EMA20 3657.20 < EMA50 3657.41 (down), above EMA200, RSI 45.9
+2026-11-28 17:09:41,019 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 17:09:42,153 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:36:45,029 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 17:36:46,238 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:39:27,341 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 17:39:28,016 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:40:30,144 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:40:30,366 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 17:41:37,533 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 17:41:38,068 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:42:42,471 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 17:42:43,246 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:43:45,143 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:43:45,364 ERROR Loop error: MT5 terminal is disconnected.
+----------------------------------------2026-11-28 17:44:53,147 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+
+Exception occurred during processing of request from ('127.0.0.1', 60758)2026-11-28 17:44:53,154 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1171, in do_POST
+    self._send(200, self.engine.bridge.next_command())
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 17:45:55,117 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:45:55,337 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 17:47:03,038 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 17:47:03,100 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:47:09,225 INFO Scan: no signal - close 3654.32, EMA20 3656.47 < EMA50 3657.07 (down), above EMA200, RSI 41.0
+2026-11-28 17:48:24,027 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 17:48:25,243 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 17:49:30,030 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 17:49:32,134 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:16:34,053 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 18:16:35,414 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:19:16,029 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 18:19:16,101 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:20:21,334 INFO Scan: no signal - close 3654.15, EMA20 3656.15 < EMA50 3656.89 (down), above EMA200, RSI 41.4
+2026-11-28 18:20:22,145 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:20:22,390 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 18:21:28,195 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:21:28,111 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 18:22:32,330 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 18:22:33,037 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:22:37,598 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 18:23:49,034 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 18:23:50,147 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:24:54,025 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 18:24:55,202 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:25:59,024 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 18:26:00,010 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:27:05,044 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 18:27:05,120 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:27:10,489 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 18:28:13,175 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:28:14,858 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 18:55:15,148 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:55:16,398 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 18:57:57,073 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:57:57,334 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 18:59:02,096 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 18:59:02,324 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:00:08,338 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 19:00:09,003 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:01:14,032 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 19:01:14,095 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:02:19,139 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 19:02:20,149 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:03:24,136 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:03:25,105 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:04:30,076 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:04:30,323 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:05:35,099 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:05:35,334 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:06:40,122 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:06:40,339 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:07:47,098 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:07:47,334 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:13:26,333 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 19:13:26,981 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:35:34,491 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 19:35:34,610 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61537)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 19:35:40,153 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:37:45,377 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:37:45,664 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 19:37:51,389 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:39:02,312 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 19:39:06,293 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:39:07,767 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:40:17,019 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:40:17,541 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 19:40:23,309 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:41:33,468 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61609)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1171, in do_POST
+    self._send(200, self.engine.bridge.next_command())
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 19:41:37,361 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:41:39,080 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:42:50,386 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 19:42:50,604 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61628)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 19:42:56,187 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 19:44:06,749 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 19:44:08,150 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:45:17,705 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:45:17,731 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 19:46:33,615 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------
+Exception occurred during processing of request from---------------------------------------- 
+Exception occurred during processing of request from('127.0.0.1', 61648) 
+('127.0.0.1', 61649)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-28 19:46:34,153 ERROR Loop error: MT5 terminal is disconnected.
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1171, in do_POST
+    self._send(200, self.engine.bridge.next_command())
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+----------------------------------------BrokenPipeError: [Errno 32] Broken pipe
+
+----------------------------------------
+2026-11-28 19:47:49,321 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 19:47:49,832 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 20:14:56,948 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 20:14:57,197 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 20:17:38,736 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 20:17:38,750 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61698)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 20:18:56,395 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 20:18:56,404 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61713)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 20:20:08,876 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 20:20:09,471 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 20:21:24,597 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 20:21:24,675 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61742)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 20:21:30,216 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 20:22:39,322 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 20:22:39,543 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61756)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 20:22:44,954 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 20:23:57,273 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 20:23:57,292 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61773)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 20:25:11,542 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 20:25:12,000 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 20:25:17,653 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 20:26:27,926 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 20:26:28,002 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 20:53:33,666 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 20:56:16,995 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 20:56:17,706 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 20:56:23,057 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 20:57:32,397 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 20:57:32,697 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 20:58:44,685 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 20:58:44,876 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 21:00:01,279 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 21:00:01,424 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 21:01:18,496 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 21:01:18,987 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61862)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 21:01:24,291 ERROR Loop error: MT5 terminal is disconnected.
+----------------------------------------2026-11-28 21:02:37,792 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+
+Exception occurred during processing of request from ('127.0.0.1', 61881)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1171, in do_POST
+    self._send(200, self.engine.bridge.next_command())
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 21:02:40,712 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 21:02:43,491 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 21:04:00,064 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61903)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1171, in do_POST
+    self._send(200, self.engine.bridge.next_command())
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-28 21:04:01,073 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 21:04:05,562 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 21:05:15,759 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 21:05:16,191 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 21:05:22,492 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 21:15:06,839 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 21:15:06,920 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 21:15:12,210 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 21:16:11,480 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 21:16:11,768 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-28 21:16:18,448 INFO Scan: no signal - close 3653.98, EMA20 3655.53 < EMA50 3656.53 (down), above EMA200, RSI 41.7
+2026-11-28 21:16:24,087 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 21:16:40,222 INFO Scan: no signal - close 3653.47, EMA20 3654.49 < EMA50 3655.70 (down), above EMA200, RSI 43.0
+2026-11-28 21:30:01,405 INFO Scan: no signal - close 3653.91, EMA20 3654.44 < EMA50 3655.63 (down), above EMA200, RSI 45.3
+2026-11-28 21:45:00,660 INFO Scan: no signal - close 3654.53, EMA20 3654.44 < EMA50 3655.59 (down), above EMA200, RSI 48.4
+2026-11-28 22:00:01,585 INFO Scan: no signal - close 3654.72, EMA20 3654.47 < EMA50 3655.55 (down), above EMA200, RSI 49.4
+2026-11-28 22:15:02,192 INFO Scan: no signal - close 3655.43, EMA20 3654.56 < EMA50 3655.55 (down), above EMA200, RSI 52.9
+2026-11-28 22:16:18,959 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-28 22:16:19,276 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-28 22:30:01,072 INFO Scan: no signal - close 3654.97, EMA20 3654.60 < EMA50 3655.52 (down), above EMA200, RSI 50.5
+2026-11-28 22:45:01,281 INFO Scan: no signal - close 3653.24, EMA20 3654.47 < EMA50 3655.43 (down), above EMA200, RSI 42.5
+2026-11-28 23:00:01,240 INFO Scan: no signal - close 3653.35, EMA20 3654.36 < EMA50 3655.35 (down), above EMA200, RSI 43.1
+2026-11-28 23:15:01,235 INFO Scan: no signal - close 3653.97, EMA20 3654.33 < EMA50 3655.30 (down), above EMA200, RSI 46.6
+2026-11-28 23:30:02,014 INFO Scan: no signal - close 3653.69, EMA20 3654.27 < EMA50 3655.24 (down), above EMA200, RSI 45.2
+2026-11-28 23:45:00,991 INFO Scan: no signal - close 3652.99, EMA20 3654.15 < EMA50 3655.15 (down), above EMA200, RSI 42.0
+2026-11-29 00:00:01,009 INFO Scan: no signal - close 3654.32, EMA20 3654.16 < EMA50 3655.12 (down), above EMA200, RSI 49.5
+2026-11-29 00:50:59,455 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 00:55:04,511 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 00:55:06,729 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 00:56:15,362 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 00:56:16,985 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 00:56:20,994 INFO Scan: no signal - close 3655.59, EMA20 3654.43 < EMA50 3655.12 (down), above EMA200, RSI 55.8
+2026-11-29 00:57:52,219 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 00:57:52,847 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 00:57:57,545 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 00:59:29,193 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 00:59:29,454 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 01:01:07,531 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 01:01:08,442 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 01:01:13,283 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 01:01:18,660 INFO Scan: no signal - close 3656.21, EMA20 3654.60 < EMA50 3655.16 (down), above EMA200, RSI 58.7
+2026-11-29 01:15:01,591 INFO Scan: no signal - close 3657.05, EMA20 3654.83 < EMA50 3655.24 (down), above EMA200, RSI 62.3
+2026-11-29 01:30:01,227 INFO Scan: no signal - close 3657.81, EMA20 3655.11 < EMA50 3655.34 (down), above EMA200, RSI 65.3
+2026-11-29 01:45:00,875 INFO Scan: no signal - close 3659.62, EMA20 3655.54 > EMA50 3655.51 (up), above EMA200, RSI 71.1
+2026-11-29 02:00:00,869 INFO BUY signal: Skipped: Weekend - market closed
+2026-11-29 02:15:01,645 INFO Scan: no signal - close 3659.16, EMA20 3656.20 > EMA50 3655.79 (up), above EMA200, RSI 68.0
+2026-11-29 02:39:03,120 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 02:39:04,319 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:10:40,712 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 03:10:46,779 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:10:46,986 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 03:10:57,891 INFO Scan: no signal - close 3659.32, EMA20 3656.69 > EMA50 3656.04 (up), above EMA200, RSI 63.5
+2026-11-29 03:11:52,012 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 03:36:25,223 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 03:36:26,871 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:38:49,203 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 03:38:49,480 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:40:08,170 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 03:40:09,409 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:40:13,787 INFO Scan: no signal - close 3656.87, EMA20 3656.85 > EMA50 3656.16 (up), above EMA200, RSI 51.5
+2026-11-29 03:41:24,167 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 03:41:25,469 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:41:29,948 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 03:43:05,263 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:43:05,299 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 03:44:19,219 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:44:19,452 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 03:45:39,112 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 03:45:39,245 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:45:44,517 INFO Scan: no signal - close 3657.26, EMA20 3656.89 > EMA50 3656.20 (up), above EMA200, RSI 53.1
+2026-11-29 03:47:14,304 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 03:47:15,515 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:48:53,188 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 03:48:54,349 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:48:58,744 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 03:50:32,522 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 03:50:32,862 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:50:38,034 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 03:52:11,300 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:52:11,516 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 03:53:50,209 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 03:53:50,742 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 03:53:56,073 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 04:20:52,292 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 04:20:52,503 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 04:23:34,241 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 04:23:34,504 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 04:24:45,410 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 04:24:45,473 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 04:25:58,118 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 04:25:58,222 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 04:26:03,644 INFO Scan: no signal - close 3659.54, EMA20 3657.33 > EMA50 3656.44 (up), above EMA200, RSI 61.1
+2026-11-29 04:27:14,178 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 04:27:15,316 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 04:28:27,176 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 04:28:28,360 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 04:30:07,174 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 04:30:08,031 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 04:30:13,324 INFO Scan: no signal - close 3659.94, EMA20 3657.58 > EMA50 3656.58 (up), above EMA200, RSI 62.4
+2026-11-29 04:31:46,242 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 04:31:47,360 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 04:33:26,172 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 04:33:27,433 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 04:35:07,169 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 04:35:07,709 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 04:36:48,207 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 04:36:49,382 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 05:02:28,180 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 05:02:29,357 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 05:02:33,768 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 05:02:59,722 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 05:03:30,126 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 05:03:34,667 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 05:29:38,460 INFO Scan: no signal - close 3659.08, EMA20 3657.83 > EMA50 3656.77 (up), above EMA200, RSI 57.8
+2026-11-29 05:29:39,381 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 05:29:39,598 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 05:29:52,035 INFO Scan: no signal - close 3659.28, EMA20 3657.97 > EMA50 3656.86 (up), above EMA200, RSI 58.5
+2026-11-29 05:36:20,305 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 05:36:20,522 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 05:36:26,121 INFO Scan: no signal - close 3657.98, EMA20 3657.97 > EMA50 3656.91 (up), above EMA200, RSI 51.9
+2026-11-29 05:38:51,874 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63045)
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+2026-11-29 05:38:57,181 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 05:38:57,678 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 06:00:59,181 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:00:59,455 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:03:09,080 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:03:10,177 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:03:16,059 INFO Scan: no signal - close 3657.25, EMA20 3657.91 > EMA50 3656.97 (up), above EMA200, RSI 48.3
+2026-11-29 06:04:59,107 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:04:59,934 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:06:05,063 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:06:06,332 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:07:57,090 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:07:58,011 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:09:03,102 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:09:03,167 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:10:59,099 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:11:00,055 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:12:05,066 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:12:06,331 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:14:17,143 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:14:17,967 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:15:23,052 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:15:24,229 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:16:29,127 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:16:30,309 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:16:34,509 INFO BUY signal: Skipped: Weekend - market closed
+2026-11-29 06:18:01,126 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:18:02,336 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:19:47,082 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:19:48,228 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:20:59,171 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 06:21:00,294 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 06:21:04,696 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 11:00:01,445 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 11:00:01,695 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 12:10:03,106 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 12:10:03,461 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:10:08,912 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 12:10:35,197 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:10:41,237 INFO Scan: no signal - close 3654.48, EMA20 3656.76 < EMA50 3657.11 (down), above EMA200, RSI 34.4
+2026-11-29 12:37:21,036 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 12:37:25,401 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:37:26,271 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 12:37:31,590 INFO Scan: no signal - close 3653.58, EMA20 3656.15 < EMA50 3656.82 (down), above EMA200, RSI 32.5
+2026-11-29 12:39:51,044 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 12:39:52,194 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:41:02,026 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 12:41:03,144 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:42:13,027 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 12:42:14,143 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:43:24,042 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 12:43:25,005 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:44:35,029 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 12:44:36,138 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:45:47,021 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 12:45:48,135 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:45:52,246 INFO Scan: no signal - close 3655.41, EMA20 3656.08 < EMA50 3656.77 (down), above EMA200, RSI 44.6
+2026-11-29 12:46:57,043 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 12:46:58,192 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:48:08,138 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 12:48:09,261 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:49:18,033 ERROR Data refresh failed: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 12:49:19,188 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 12:49:19,234 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 13:25:10,132 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 13:25:11,299 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 13:25:18,011 INFO Scan: no signal - close 3651.88, EMA20 3655.43 < EMA50 3656.44 (down), above EMA200, RSI 32.3
+2026-11-29 13:30:01,338 INFO Scan: no signal - close 3653.39, EMA20 3655.24 < EMA50 3656.32 (down), above EMA200, RSI 40.3
+2026-11-29 13:45:01,280 INFO Scan: no signal - close 3654.59, EMA20 3655.18 < EMA50 3656.25 (down), above EMA200, RSI 45.7
+2026-11-29 14:00:01,526 INFO Scan: no signal - close 3656.29, EMA20 3655.28 < EMA50 3656.25 (down), above EMA200, RSI 52.4
+2026-11-29 14:15:01,476 INFO Scan: no signal - close 3657.53, EMA20 3655.50 < EMA50 3656.31 (down), above EMA200, RSI 56.6
+2026-11-29 14:30:00,590 INFO Scan: no signal - close 3656.04, EMA20 3655.55 < EMA50 3656.29 (down), above EMA200, RSI 50.8
+2026-11-29 16:51:14,988 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+--------------------------------------------------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 58133)
+
+2026-11-29 16:51:15,462 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+Exception occurred during processing of request from ('127.0.0.1', 58136)----------------------------------------
+
+Exception occurred during processing of request from ('127.0.0.1', 58147)
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 694, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 359, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 763, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 474, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/http/server.py", line 462, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1186, in do_POST
+    self._send(200, {"ok": True})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1269, in do_POST
+    super().do_POST()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1171, in do_POST
+    self._send(200, self.engine.bridge.next_command())
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/HAJI/Desktop/Trading Bot/bot.py", line 1110, in _send
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/usr/local/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socketserver.py", line 842, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+------------------------------------------------------------------------------------------------------------------------
+
+
+2026-11-29 16:51:20,944 INFO Scan: no signal - close 3665.57, EMA20 3658.83 > EMA50 3657.62 (up), above EMA200, RSI 71.7
+2026-11-29 16:51:27,691 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 16:59:59,715 INFO Scan: no signal - close 3665.92, EMA20 3659.51 > EMA50 3657.94 (up), above EMA200, RSI 72.3
+2026-11-29 17:15:00,763 INFO Scan: no signal - close 3664.39, EMA20 3659.97 > EMA50 3658.19 (up), above EMA200, RSI 65.9
+2026-11-29 17:30:00,632 INFO Scan: no signal - close 3665.46, EMA20 3660.50 > EMA50 3658.48 (up), above EMA200, RSI 68.0
+2026-11-29 17:45:00,887 INFO Scan: no signal - close 3664.88, EMA20 3660.91 > EMA50 3658.73 (up), above EMA200, RSI 65.6
+2026-11-29 18:00:01,494 INFO Scan: no signal - close 3665.11, EMA20 3661.31 > EMA50 3658.98 (up), above EMA200, RSI 66.2
+2026-11-29 18:15:02,255 INFO Scan: no signal - close 3663.26, EMA20 3661.50 > EMA50 3659.15 (up), above EMA200, RSI 58.7
+2026-11-29 18:30:01,322 INFO Scan: no signal - close 3664.45, EMA20 3661.78 > EMA50 3659.36 (up), above EMA200, RSI 61.7
+2026-11-29 18:45:01,502 INFO Scan: no signal - close 3664.88, EMA20 3662.07 > EMA50 3659.57 (up), above EMA200, RSI 62.7
+2026-11-29 19:00:00,546 INFO Scan: no signal - close 3663.40, EMA20 3662.20 > EMA50 3659.72 (up), above EMA200, RSI 56.9
+2026-11-29 19:15:00,523 INFO Scan: no signal - close 3664.84, EMA20 3662.45 > EMA50 3659.92 (up), above EMA200, RSI 60.7
+2026-11-29 19:30:01,305 INFO Scan: no signal - close 3663.83, EMA20 3662.58 > EMA50 3660.08 (up), above EMA200, RSI 56.9
+2026-11-29 19:45:02,431 INFO Scan: no signal - close 3664.16, EMA20 3662.73 > EMA50 3660.24 (up), above EMA200, RSI 57.9
+2026-11-29 20:00:01,195 INFO Scan: no signal - close 3664.52, EMA20 3662.90 > EMA50 3660.40 (up), above EMA200, RSI 58.9
+2026-11-29 20:15:01,210 INFO Scan: no signal - close 3666.96, EMA20 3663.29 > EMA50 3660.66 (up), above EMA200, RSI 65.2
+2026-11-29 20:30:01,169 INFO Scan: no signal - close 3668.72, EMA20 3663.81 > EMA50 3660.98 (up), above EMA200, RSI 68.8
+2026-11-29 20:45:01,227 INFO Scan: no signal - close 3667.58, EMA20 3664.17 > EMA50 3661.24 (up), above EMA200, RSI 64.1
+2026-11-29 21:00:00,958 INFO Scan: no signal - close 3668.18, EMA20 3664.55 > EMA50 3661.51 (up), above EMA200, RSI 65.5
+2026-11-29 21:15:00,919 INFO Scan: no signal - close 3670.50, EMA20 3665.11 > EMA50 3661.86 (up), above EMA200, RSI 70.1
+2026-11-29 21:30:00,781 INFO Scan: no signal - close 3673.40, EMA20 3665.90 > EMA50 3662.31 (up), above EMA200, RSI 74.7
+2026-11-29 21:45:00,804 INFO Scan: no signal - close 3671.26, EMA20 3666.41 > EMA50 3662.67 (up), above EMA200, RSI 66.6
+2026-11-29 22:00:00,838 INFO Scan: no signal - close 3671.62, EMA20 3666.91 > EMA50 3663.02 (up), above EMA200, RSI 67.2
+2026-11-29 22:15:01,762 INFO Scan: no signal - close 3671.90, EMA20 3667.39 > EMA50 3663.36 (up), above EMA200, RSI 67.8
+2026-11-29 22:30:00,739 INFO Scan: no signal - close 3669.11, EMA20 3667.55 > EMA50 3663.59 (up), above EMA200, RSI 57.9
+2026-11-29 22:41:06,151 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-29 22:45:02,622 INFO Scan: no signal - close 3669.47, EMA20 3667.73 > EMA50 3663.82 (up), above EMA200, RSI 58.7
+2026-11-29 22:51:24,315 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-29 22:51:24,334 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-29 23:00:01,371 INFO Scan: no signal - close 3668.82, EMA20 3667.84 > EMA50 3664.02 (up), above EMA200, RSI 56.5
+2026-11-29 23:15:01,274 INFO Scan: no signal - close 3664.36, EMA20 3667.51 > EMA50 3664.03 (up), above EMA200, RSI 44.3
+2026-11-29 23:30:01,382 INFO Scan: no signal - close 3663.04, EMA20 3667.08 > EMA50 3663.99 (up), above EMA200, RSI 41.4
+2026-11-29 23:45:01,121 INFO Scan: no signal - close 3657.18, EMA20 3666.14 > EMA50 3663.72 (up), above EMA200, RSI 31.7
+2026-11-30 00:00:01,512 INFO Scan: no signal - close 3656.95, EMA20 3665.26 > EMA50 3663.46 (up), above EMA200, RSI 31.4
+2026-11-30 00:27:36,063 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-30 00:27:36,177 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 00:27:41,693 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 00:29:33,845 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-30 00:29:33,959 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 00:29:39,541 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 00:31:31,506 INFO Scan: no signal - close 3656.71, EMA20 3664.45 > EMA50 3663.19 (up), above EMA200, RSI 31.0
+2026-11-30 00:31:32,349 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 00:31:32,613 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 00:31:48,511 INFO Scan: no signal - close 3657.05, EMA20 3663.74 > EMA50 3662.95 (up), above EMA200, RSI 32.2
+2026-11-30 00:58:37,188 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-30 00:58:37,412 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 00:58:43,098 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 01:00:33,653 INFO Scan: no signal - close 3656.01, EMA20 3663.01 > EMA50 3662.68 (up), above EMA200, RSI 30.5
+2026-11-30 01:00:34,961 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 01:00:35,470 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 01:01:31,156 INFO Scan: no signal - close 3656.35, EMA20 3662.37 < EMA50 3662.43 (down), above EMA200, RSI 31.7
+2026-11-30 01:15:00,987 INFO BUY signal: Skipped: Weekend - market closed
+2026-11-30 01:24:57,258 INFO BUY closed by TP: +189.60
+2026-11-30 01:30:01,091 INFO Scan: no signal - close 3695.91, EMA20 3666.37 > EMA50 3664.10 (up), above EMA200, RSI 79.5
+2026-11-30 01:45:00,947 INFO Scan: no signal - close 3689.53, EMA20 3668.58 > EMA50 3665.09 (up), above EMA200, RSI 70.7
+2026-11-30 02:00:01,140 INFO Scan: no signal - close 3693.75, EMA20 3670.98 > EMA50 3666.22 (up), above EMA200, RSI 72.8
+2026-11-30 02:15:00,716 INFO Scan: no signal - close 3685.38, EMA20 3672.35 > EMA50 3666.97 (up), above EMA200, RSI 63.0
+2026-11-30 02:30:00,913 INFO Scan: no signal - close 3679.64, EMA20 3673.04 > EMA50 3667.47 (up), above EMA200, RSI 57.2
+2026-11-30 02:45:00,962 INFO Scan: no signal - close 3672.82, EMA20 3673.02 > EMA50 3667.68 (up), above EMA200, RSI 51.3
+2026-11-30 03:00:02,734 INFO BUY signal: Placed automatically
+2026-11-30 03:00:02,734 INFO Placed BUY 0.03 lots @ 3689.386 (SL 3655.954, TP 3756.25)
+2026-11-30 03:15:00,763 INFO Scan: no signal - close 3680.51, EMA20 3675.20 > EMA50 3669.02 (up), above EMA200, RSI 54.8
+2026-11-30 03:30:00,791 INFO Scan: no signal - close 3687.06, EMA20 3676.33 > EMA50 3669.73 (up), above EMA200, RSI 58.4
+2026-11-30 03:45:00,711 INFO Scan: no signal - close 3674.86, EMA20 3676.19 > EMA50 3669.93 (up), above EMA200, RSI 50.4
+2026-11-30 04:00:00,494 INFO Scan: no signal - close 3672.42, EMA20 3675.83 > EMA50 3670.03 (up), above EMA200, RSI 48.9
+2026-11-30 04:15:00,565 INFO Scan: no signal - close 3666.66, EMA20 3674.96 > EMA50 3669.90 (up), above EMA200, RSI 45.6
+2026-11-30 04:30:00,607 INFO Scan: no signal - close 3667.40, EMA20 3674.24 > EMA50 3669.80 (up), above EMA200, RSI 46.1
+2026-11-30 04:45:00,490 INFO Scan: no signal - close 3664.19, EMA20 3673.28 > EMA50 3669.58 (up), above EMA200, RSI 44.2
+2026-11-30 05:00:00,483 INFO Scan: no signal - close 3665.60, EMA20 3672.55 > EMA50 3669.42 (up), above EMA200, RSI 45.3
+2026-11-30 05:15:02,565 INFO BUY signal: Placed automatically
+2026-11-30 05:15:02,566 INFO Placed BUY 0.06 lots @ 3673.009 (SL 3655.608, TP 3707.81)
+2026-11-30 05:30:01,490 INFO Scan: no signal - close 3668.74, EMA20 3672.21 > EMA50 3669.52 (up), above EMA200, RSI 47.8
+2026-11-30 05:45:00,511 INFO Scan: no signal - close 3663.47, EMA20 3671.37 > EMA50 3669.28 (up), above EMA200, RSI 44.3
+2026-11-30 06:00:00,634 INFO Scan: no signal - close 3664.19, EMA20 3670.69 > EMA50 3669.08 (up), above EMA200, RSI 44.9
+2026-11-30 06:15:00,505 INFO Scan: no signal - close 3670.04, EMA20 3670.63 > EMA50 3669.12 (up), above EMA200, RSI 49.5
+2026-11-30 06:30:01,309 INFO Scan: no signal - close 3667.17, EMA20 3670.30 > EMA50 3669.05 (up), above EMA200, RSI 47.4
+2026-11-30 06:31:58,212 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 06:31:58,477 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 06:45:00,500 INFO Scan: no signal - close 3675.30, EMA20 3670.78 > EMA50 3669.29 (up), above EMA200, RSI 53.4
+2026-11-30 07:00:01,304 INFO Scan: no signal - close 3673.79, EMA20 3671.06 > EMA50 3669.47 (up), above EMA200, RSI 52.2
+2026-11-30 07:15:01,288 INFO Scan: no signal - close 3668.57, EMA20 3670.82 > EMA50 3669.43 (up), above EMA200, RSI 48.2
+2026-11-30 07:30:01,310 INFO Scan: no signal - close 3660.47, EMA20 3669.84 > EMA50 3669.08 (up), above EMA200, RSI 42.7
+2026-11-30 07:30:37,354 INFO BUY closed by SL: -111.74
+2026-11-30 07:30:37,356 INFO BUY closed by SL: -104.24
+2026-11-30 07:45:03,330 INFO SELL signal: Placed automatically
+2026-11-30 07:45:03,331 INFO Placed SELL 0.06 lots @ 3650.617 (SL 3665.983, TP 3619.884)
+2026-11-30 08:00:01,099 INFO Scan: no signal - close 3662.84, EMA20 3667.47 < EMA50 3668.12 (down), above EMA200, RSI 46.5
+2026-11-30 08:06:36,544 INFO SELL closed by SL: -95.97
+2026-11-30 08:15:01,329 INFO Scan: no signal - close 3668.81, EMA20 3667.60 < EMA50 3668.15 (down), above EMA200, RSI 50.3
+2026-11-30 08:30:01,195 INFO Scan: no signal - close 3661.19, EMA20 3666.99 < EMA50 3667.87 (down), above EMA200, RSI 45.9
+2026-11-30 08:45:01,157 INFO Scan: no signal - close 3657.35, EMA20 3666.07 < EMA50 3667.46 (down), below EMA200, RSI 43.7
+2026-11-30 09:00:01,091 INFO Scan: no signal - close 3657.48, EMA20 3665.25 < EMA50 3667.07 (down), below EMA200, RSI 43.8
+2026-11-30 09:15:01,305 INFO Scan: no signal - close 3661.83, EMA20 3664.92 < EMA50 3666.86 (down), above EMA200, RSI 47.0
+2026-11-30 09:30:00,950 INFO Scan: no signal - close 3662.23, EMA20 3664.67 < EMA50 3666.68 (down), above EMA200, RSI 47.3
+2026-11-30 09:45:01,191 INFO Scan: no signal - close 3657.60, EMA20 3663.99 < EMA50 3666.33 (down), below EMA200, RSI 44.2
+2026-11-30 10:00:01,125 INFO Scan: no signal - close 3653.92, EMA20 3663.03 < EMA50 3665.84 (down), below EMA200, RSI 41.9
+2026-11-30 10:15:01,172 INFO Scan: no signal - close 3656.48, EMA20 3662.41 < EMA50 3665.47 (down), below EMA200, RSI 44.1
+2026-11-30 10:30:01,134 INFO Scan: no signal - close 3653.32, EMA20 3661.54 < EMA50 3665.00 (down), below EMA200, RSI 42.0
+2026-11-30 10:45:01,118 INFO Scan: no signal - close 3652.26, EMA20 3660.66 < EMA50 3664.50 (down), below EMA200, RSI 41.3
+2026-11-30 11:00:00,798 INFO Scan: no signal - close 3654.02, EMA20 3660.03 < EMA50 3664.09 (down), below EMA200, RSI 43.0
+2026-11-30 11:15:01,053 INFO Scan: no signal - close 3653.37, EMA20 3659.39 < EMA50 3663.67 (down), below EMA200, RSI 42.5
+
+  Dashboard running:  http://localhost:8765
+  MT5 bridge listening on port 8766 (token required; private network only)
+  EA BridgeUrl: http://127.0.0.1:8766   (or http://10.169.16.64:8766 if 127.0.0.1 can't connect)
+  (Ctrl+C to stop)
+
+2026-11-30 11:27:25,863 INFO Waiting for MT5 EA bridge data on port 8766. Check the EA BridgeUrl and MT5 WebRequest allow list.
+2026-11-30 11:27:26,641 INFO MT5 EA bridge connected from 127.0.0.1
+2026-11-30 11:27:26,642 INFO Connected to DEMO account 486236447 (XAUUSD247m, M15). Bot is OFF.
+2026-11-30 11:27:26,642 INFO Broker time is UTC+0
+2026-11-30 11:27:26,647 INFO Bot turned ON (auto mode)
+2026-11-30 11:27:26,664 INFO Scan: no signal - close 3653.37, EMA20 3659.39 < EMA50 3663.67 (down), below EMA200, RSI 42.5
+2026-11-30 11:30:00,609 INFO Scan: no signal - close 3657.05, EMA20 3659.17 < EMA50 3663.41 (down), below EMA200, RSI 46.3
+2026-11-30 11:45:00,629 INFO Scan: no signal - close 3654.77, EMA20 3658.75 < EMA50 3663.07 (down), below EMA200, RSI 44.4
+2026-11-30 12:00:00,686 INFO Scan: no signal - close 3651.51, EMA20 3658.06 < EMA50 3662.61 (down), below EMA200, RSI 41.6
+2026-11-30 12:15:00,848 INFO Scan: no signal - close 3654.70, EMA20 3657.74 < EMA50 3662.30 (down), below EMA200, RSI 45.2
+2026-11-30 12:30:00,422 INFO Scan: no signal - close 3654.20, EMA20 3657.41 < EMA50 3661.99 (down), below EMA200, RSI 44.7
+2026-11-30 12:45:00,420 INFO Scan: no signal - close 3658.56, EMA20 3657.52 < EMA50 3661.85 (down), above EMA200, RSI 49.5
+2026-11-30 13:00:00,775 INFO Scan: no signal - close 3662.11, EMA20 3657.95 < EMA50 3661.86 (down), above EMA200, RSI 53.1
+2026-11-30 13:15:00,598 INFO Scan: no signal - close 3662.78, EMA20 3658.41 < EMA50 3661.90 (down), above EMA200, RSI 53.8
+2026-11-30 13:30:01,368 INFO Scan: no signal - close 3662.55, EMA20 3658.81 < EMA50 3661.92 (down), above EMA200, RSI 53.5
+2026-11-30 13:45:01,508 INFO Scan: no signal - close 3655.18, EMA20 3658.46 < EMA50 3661.66 (down), below EMA200, RSI 45.3
+2026-11-30 14:00:00,630 INFO Scan: no signal - close 3651.45, EMA20 3657.79 < EMA50 3661.26 (down), below EMA200, RSI 41.8
+2026-11-30 14:15:00,546 INFO Scan: no signal - close 3644.45, EMA20 3656.52 < EMA50 3660.60 (down), below EMA200, RSI 36.2
+2026-11-30 14:30:00,436 INFO Scan: no signal - close 3652.08, EMA20 3656.10 < EMA50 3660.27 (down), below EMA200, RSI 44.9
+2026-11-30 14:45:00,393 INFO Scan: no signal - close 3650.77, EMA20 3655.59 < EMA50 3659.89 (down), below EMA200, RSI 43.8
+2026-11-30 15:00:00,600 INFO Scan: no signal - close 3645.31, EMA20 3654.61 < EMA50 3659.32 (down), below EMA200, RSI 39.4
+2026-11-30 15:15:01,238 INFO Scan: no signal - close 3645.06, EMA20 3653.70 < EMA50 3658.76 (down), below EMA200, RSI 39.3
+2026-11-30 15:30:01,532 INFO Scan: no signal - close 3638.17, EMA20 3652.22 < EMA50 3657.95 (down), below EMA200, RSI 34.3
+2026-11-30 15:45:01,594 INFO Scan: no signal - close 3630.25, EMA20 3650.13 < EMA50 3656.87 (down), below EMA200, RSI 29.6
+2026-11-30 15:51:09,654 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-30 15:51:11,027 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 15:51:15,031 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 15:51:19,171 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-30 15:51:24,763 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 15:53:11,015 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-30 15:53:13,265 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 15:53:20,209 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 15:55:24,026 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-30 15:55:25,252 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 15:55:29,486 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 15:55:58,811 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 15:57:04,131 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 15:57:04,549 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 15:57:35,108 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 16:02:49,076 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 16:02:49,472 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 16:03:06,968 INFO Scan: no signal - close 3626.86, EMA20 3647.91 < EMA50 3655.69 (down), below EMA200, RSI 27.9
+2026-11-30 16:15:00,960 INFO Scan: no signal - close 3614.50, EMA20 3644.73 < EMA50 3654.08 (down), below EMA200, RSI 22.7
+2026-11-30 16:30:00,849 INFO Scan: no signal - close 3615.61, EMA20 3641.96 < EMA50 3652.57 (down), below EMA200, RSI 24.1
+2026-11-30 16:51:45,638 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-30 16:51:47,168 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 16:51:50,981 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 16:52:17,776 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 17:05:43,088 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 17:05:45,815 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 17:06:02,907 INFO Scan: no signal - close 3654.24, EMA20 3641.21 < EMA50 3651.40 (down), below EMA200, RSI 55.7
+2026-11-30 17:15:02,822 INFO SELL signal: Placed automatically
+2026-11-30 17:15:02,823 INFO Placed SELL 0.05 lots @ 3637.226 (SL 3655.882, TP 3599.915)
+2026-11-30 17:30:00,964 INFO Scan: no signal - close 3641.91, EMA20 3640.92 < EMA50 3650.48 (down), below EMA200, RSI 49.0
+2026-11-30 17:45:00,969 INFO Scan: no signal - close 3635.32, EMA20 3640.39 < EMA50 3649.89 (down), below EMA200, RSI 45.7
+2026-11-30 18:00:00,957 INFO Scan: no signal - close 3640.73, EMA20 3640.42 < EMA50 3649.53 (down), below EMA200, RSI 48.7
+2026-11-30 18:15:00,941 INFO Scan: no signal - close 3638.15, EMA20 3640.20 < EMA50 3649.08 (down), below EMA200, RSI 47.4
+2026-11-30 18:30:00,937 INFO Scan: no signal - close 3626.54, EMA20 3638.90 < EMA50 3648.20 (down), below EMA200, RSI 41.8
+2026-11-30 18:45:00,835 INFO Scan: no signal - close 3628.31, EMA20 3637.89 < EMA50 3647.42 (down), below EMA200, RSI 42.9
+2026-11-30 19:00:00,741 INFO Scan: no signal - close 3630.76, EMA20 3637.21 < EMA50 3646.77 (down), below EMA200, RSI 44.5
+2026-11-30 19:15:00,807 INFO Scan: no signal - close 3636.77, EMA20 3637.17 < EMA50 3646.37 (down), below EMA200, RSI 48.2
+2026-11-30 19:30:00,647 INFO Scan: no signal - close 3632.80, EMA20 3636.76 < EMA50 3645.84 (down), below EMA200, RSI 46.0
+2026-11-30 19:45:01,945 INFO Scan: no signal - close 3634.18, EMA20 3636.51 < EMA50 3645.38 (down), below EMA200, RSI 46.9
+2026-11-30 20:00:00,663 INFO Scan: no signal - close 3642.49, EMA20 3637.08 < EMA50 3645.27 (down), below EMA200, RSI 52.2
+2026-11-30 20:15:00,569 INFO Scan: no signal - close 3634.73, EMA20 3636.86 < EMA50 3644.86 (down), below EMA200, RSI 47.5
+2026-11-30 20:30:00,698 INFO Scan: no signal - close 3638.82, EMA20 3637.04 < EMA50 3644.62 (down), below EMA200, RSI 50.0
+2026-11-30 20:45:00,549 INFO Scan: no signal - close 3636.26, EMA20 3636.97 < EMA50 3644.29 (down), below EMA200, RSI 48.4
+2026-11-30 21:00:00,591 INFO Scan: no signal - close 3633.02, EMA20 3636.59 < EMA50 3643.85 (down), below EMA200, RSI 46.4
+2026-11-30 21:15:01,242 INFO Scan: no signal - close 3631.26, EMA20 3636.09 < EMA50 3643.36 (down), below EMA200, RSI 45.3
+2026-11-30 21:30:00,166 INFO Scan: no signal - close 3631.23, EMA20 3635.62 < EMA50 3642.88 (down), below EMA200, RSI 45.3
+2026-11-30 21:49:52,583 ERROR Loop error: MT5 bridge is disconnected or its data is stale. Check the EA and WebRequest settings.
+2026-11-30 21:49:54,598 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 21:49:59,273 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 21:50:25,520 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 23:25:24,062 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 23:25:25,195 ERROR Loop error: MT5 terminal is disconnected.
+2026-11-30 23:25:54,509 WARNING EA is reachable but reports: MT5 terminal not connected to the broker
+2026-11-30 23:26:09,680 INFO Scan: no signal - close 3627.25, EMA20 3631.92 < EMA50 3639.35 (down), below EMA200, RSI 43.6

@@ -28,6 +28,7 @@ from urllib.parse import urlparse
 import numpy as np
 
 import config as C
+import libre
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(BASE_DIR, "state.json")
@@ -158,6 +159,31 @@ def atr(high, low, close, n=14):
     return wilder(tr, n)
 
 
+def adx(high, low, close, n=14):
+    """Wilder's ADX: trend strength 0-100 (direction-neutral). Below ~20 usually means a ranging market."""
+    up = np.diff(high, prepend=high[0])
+    dn = -np.diff(low, prepend=low[0])
+    plus_dm = np.where((up > dn) & (up > 0), up, 0.0)
+    minus_dm = np.where((dn > up) & (dn > 0), dn, 0.0)
+    tr_avg = atr(high, low, close, n) + 1e-12
+    plus_di = 100 * wilder(plus_dm, n) / tr_avg
+    minus_di = 100 * wilder(minus_dm, n) / tr_avg
+    dx = 100 * np.abs(plus_di - minus_di) / (plus_di + minus_di + 1e-12)
+    return wilder(dx, n)
+
+
+def range_check(high, low, close, fast, slow, a):
+    """Returns a reason string if the market looks like it is ranging/consolidating, else None."""
+    reasons = []
+    adx_now = float(adx(high, low, close, C.ADX_PERIOD)[-1])
+    if adx_now < C.ADX_MIN:
+        reasons.append(f"ADX {adx_now:.1f} < {C.ADX_MIN}")
+    sep = abs(fast[-1] - slow[-1]) / (a[-1] + 1e-12)
+    if sep < C.MIN_EMA_SEP_ATR:
+        reasons.append(f"EMA{C.EMA_FAST}/{C.EMA_SLOW} gap {sep:.2f} ATR < {C.MIN_EMA_SEP_ATR}")
+    return ", ".join(reasons) or None
+
+
 # ============================== strategy ==============================
 def find_fvg_signal(opn, high, low, close, fast, slow, trend, r, a, times):
     """Fair Value Gap retest. Returns (side, description, key, sl_level) or None.
@@ -272,6 +298,7 @@ def analyze(rates):
     return {
         "side": side,
         "key": key,
+        "ranging": range_check(high, low, close, fast, slow, a),
         "sl_level": sl_level,
         "atr": float(a[-1]),
         "rsi": float(r[-1]),
@@ -290,9 +317,10 @@ def scan_summary(rates):
         return f"only {len(close)} candles, need {C.EMA_TREND + 5}"
     f, s, t = ema(close, C.EMA_FAST)[-1], ema(close, C.EMA_SLOW)[-1], ema(close, C.EMA_TREND)[-1]
     r = rsi(close, C.RSI_PERIOD)[-1]
+    ax = adx(rates["high"].astype(float), rates["low"].astype(float), close, C.ADX_PERIOD)[-1]
     bias = "up" if f > s else "down"
     return f"close {close[-1]:.2f}, EMA{C.EMA_FAST} {f:.2f} {'>' if f > s else '<'} EMA{C.EMA_SLOW} {s:.2f} ({bias}), " \
-           f"{'above' if close[-1] > t else 'below'} EMA{C.EMA_TREND}, RSI {r:.1f}"
+           f"{'above' if close[-1] > t else 'below'} EMA{C.EMA_TREND}, RSI {r:.1f}, ADX {ax:.1f}"
 
 
 def ask_claude(sig, rates):
@@ -363,6 +391,18 @@ class MT5Bridge:
                 raise RuntimeError(self.data.get("error") or "MT5 terminal is disconnected.")
             return self.data
 
+    def wait_for_snapshot(self, timeout=3.0):
+        """Block until the EA sends data newer than now. After an order or close, positions only change in the
+        EA's next snapshot (it posts the snapshot before running a command), so checks made before then are stale."""
+        start = time.time()
+        with self.lock:
+            while self.updated <= start:
+                left = start + timeout - time.time()
+                if left <= 0:
+                    return False
+                self.lock.wait(left)
+        return True
+
     def initialize(self, **_kwargs):
         last_notice = 0.0
         with self.lock:
@@ -406,6 +446,7 @@ class MT5Bridge:
             trade_mode=self.SYMBOL_TRADE_MODE_FULL if i["trade_mode"] == "full" else 0,
             volume_min=i["volume_min"], volume_max=i["volume_max"],
             volume_step=i["volume_step"], filling_mode=i.get("filling_mode", 0),
+            trade_freeze_level=i.get("freeze_level", 0), trade_tick_value=i.get("tick_value", 0.0),
         )
 
     def symbol_info_tick(self, symbol):
@@ -427,13 +468,26 @@ class MT5Bridge:
             type=self.POSITION_TYPE_BUY if p["side"] == "BUY" else 1,
             volume=p["volume"], price_open=p["open_price"], price_current=p["price"],
             sl=p["sl"], tp=p["tp"], profit=p["profit"], swap=p["swap"], time=p["time"],
+            comment=p.get("comment", ""),
         ) for p in data.get("positions", [])]
 
-    def copy_rates_from_pos(self, symbol, _timeframe, start, count):
+    TF_NAMES = {60: "H1", 240: "H4"}
+    TF_BY_NAME = {"M1": 1, "M5": 5, "M15": 15, "M30": 30, "H1": 60, "H4": 240, "D1": 1440}
+
+    def copy_rates_from_pos(self, symbol, timeframe, start, count):
+        """The EA's chart timeframe comes in 'rates'; H1 and H4 also come in 'rates_tf' (for the Libre engine)."""
         d = self.fresh_data()
         if symbol != d.get("symbol"):
             return None
-        rates = d.get("rates", [])
+        extra = d.get("rates_tf") or {}
+        name = self.TF_NAMES.get(timeframe)
+        if name and name in extra and TF.get(C.TIMEFRAME) != timeframe:
+            rates = extra[name]
+        elif TF.get(C.TIMEFRAME) == timeframe:
+            rates = d.get("rates", [])
+        else:
+            raise RuntimeError(f"The MT5 bridge EA does not send {name or timeframe} candles. "
+                               "Recompile and re-attach the updated MT5MacBridge EA.")
         end = max(0, len(rates) - start)
         selected = rates[max(0, end - count):end]
         if not selected:
@@ -482,6 +536,15 @@ class MT5Bridge:
             box["event"].set()
             return True
 
+    def position_modify(self, ticket, sl, tp):
+        """Set SL/TP on an open position. Needs the updated bridge EA (it has the 'modify' command)."""
+        try:
+            result = self._command("modify", ticket=int(ticket), sl=float(sl), tp=float(tp))
+            return SimpleNamespace(retcode=result.get("retcode", self.TRADE_RETCODE_DONE),
+                                   comment=result.get("comment", "Done"))
+        except (RuntimeError, TimeoutError) as e:
+            return SimpleNamespace(retcode=0, comment=str(e))
+
     def order_calc_profit(self, order_type, symbol, volume, price_open, price_close):
         try:
             result = self._command("calc_profit", side="BUY" if order_type == self.ORDER_TYPE_BUY else "SELL",
@@ -499,7 +562,8 @@ class MT5Bridge:
             action = "order"
             args = {"side": "BUY" if req["type"] == self.ORDER_TYPE_BUY else "SELL",
                     "symbol": req["symbol"], "volume": req["volume"], "sl": req["sl"],
-                    "tp": req["tp"], "magic": req["magic"], "deviation": req["deviation"]}
+                    "tp": req["tp"], "magic": req["magic"], "deviation": req["deviation"],
+                    "comment": req.get("comment", "xauusd-bot")}
         try:
             result = self._command(action, **args)
             retcode = result.get("retcode", self.TRADE_RETCODE_DONE)
@@ -554,8 +618,17 @@ def build_trade(side, atr_value, sl_level=None):
     tp_dist = max(sl_dist * C.RISK_REWARD, min_dist)
     sl = round(entry - sl_dist if buy else entry + sl_dist, info.digits)
     tp = round(entry + tp_dist if buy else entry - tp_dist, info.digits)
+    lots, risk_money = risk_lots(side, entry, sl)
+    return {"side": side, "entry": float(entry), "sl": float(sl), "tp": float(tp), "lots": lots,
+            "risk_money": risk_money}
 
-    order_type = mt5.ORDER_TYPE_BUY if buy else mt5.ORDER_TYPE_SELL
+
+def risk_lots(side, entry, sl):
+    """Classic position sizing, used by every strategy engine: the lot size that loses RISK_PER_TRADE_PCT of the
+    balance if the stop is hit, rounded down to the volume step and capped by MAX_LOT (never below the broker's
+    minimum lot). Returns (lots, risk_money)."""
+    info = mt5.symbol_info(C.SYMBOL)
+    order_type = mt5.ORDER_TYPE_BUY if side == "BUY" else mt5.ORDER_TYPE_SELL
     loss_1lot = mt5.order_calc_profit(order_type, C.SYMBOL, 1.0, entry, sl)
     if not loss_1lot:
         raise RuntimeError("Could not calculate risk per lot.")
@@ -564,8 +637,7 @@ def build_trade(side, atr_value, sl_level=None):
     step = info.volume_step
     lots = np.floor(lots / step) * step
     lots = round(min(max(lots, info.volume_min), min(info.volume_max, C.MAX_LOT)), 2)
-    return {"side": side, "entry": float(entry), "sl": float(sl), "tp": float(tp), "lots": float(lots),
-            "risk_money": float(risk_money)}
+    return float(lots), float(risk_money)
 
 
 def filling_mode(_info):
@@ -667,6 +739,12 @@ class Engine:
         self.seen_deals = None
         self.chart, self.indicators = {}, {}
         self.t_hist = self.t_chart = self.t_snap = self.t_offset = 0.0
+        self.libre = (libre.LibreEngine(mt5, event, close_position, self.block_reason, risk_lots)
+                      if self.use_libre() else None)
+
+    @staticmethod
+    def use_libre():
+        return str(getattr(C, "STRATEGY", "classic")).lower() == "libre"
 
     # ---- thread bridge ----
     def call(self, fn, *args, timeout=20):
@@ -893,6 +971,12 @@ class Engine:
         br = self.block_reason()
         if br:
             return done(f"Skipped: {br}")
+        mode = str(getattr(C, "RANGE_FILTER", "block")).lower()
+        if sig.get("ranging") and mode == "block":
+            return done(f"Skipped: ranging market ({sig['ranging']})")
+        if sig.get("ranging") and mode == "log":
+            rec["reason"] += f" | range filter would skip: {sig['ranging']}"
+            log.info("Range filter (log-only) would have skipped this %s: %s", sig["side"], sig["ranging"])
         try:
             trade = build_trade(sig["side"], sig["atr"], sig.get("sl_level"))
         except Exception as e:
@@ -1039,6 +1123,10 @@ class Engine:
         acc = connect()
         kind = "DEMO" if acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO else "LIVE"
         event("info", f"Connected to {kind} account {acc.login} ({C.SYMBOL}, {C.TIMEFRAME}). Bot is OFF.")
+        if self.libre:
+            event("info", f"Strategy: EA31337-Libre port ({getattr(C, 'LIBRE_STRATEGY', 'MA')} on "
+                          f"{', '.join(self.libre.tfs)}) with the classic risk rules (risk per trade, max open "
+                          f"trades, daily loss limit, spread, trading hours, max lot).")
         self.detect_offset()
         self.t_offset = time.time()
         self.sync_last_bar()
@@ -1054,7 +1142,10 @@ class Engine:
                     self.detect_offset()
                     self.t_offset = time.time()
                 if self.enabled:
-                    self.check_market()
+                    if self.libre:
+                        self.libre.tick(can_open=self.mode == "auto")
+                    else:
+                        self.check_market()
                 self.publish()
             except Exception as e:
                 event("error", f"Loop error: {e}")
@@ -1171,6 +1262,9 @@ class Handler(BaseHTTPRequestHandler):
                     self._send(200, self.engine.bridge.next_command())
                     return
                 if path == "/bridge/snapshot":
+                    if "symbol" not in body and body.get("error"):
+                        raise ValueError(f"EA reports: {body['error']}. Check the EA's TradeSymbol input "
+                                         f"exists in MT5 Market Watch and matches config.py SYMBOL '{C.SYMBOL}'.")
                     if body.get("symbol") != C.SYMBOL:
                         raise ValueError(f"EA TradeSymbol is '{body.get('symbol')}' but config.py "
                                          f"SYMBOL is '{C.SYMBOL}'. They must match exactly.")

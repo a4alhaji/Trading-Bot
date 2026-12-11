@@ -6,7 +6,7 @@
 
 input string BridgeUrl = "http://127.0.0.1:8766";   // must also be in Tools > Options > Expert Advisors > WebRequest list
 input string BridgeToken = "bda1e832f1874f8d90e60e148facdc9a92756d3a6eeb4f1b";
-input string TradeSymbol = "XAUUSD247m";
+input string TradeSymbol = "XAUUSD";
 input ENUM_TIMEFRAMES SignalTimeframe = PERIOD_M15;
 input ulong TradeMagic = 560011;
 input int HistoryDays = 30;
@@ -120,6 +120,22 @@ bool PostJson(const string path, const string body, string &response)
    return true;
 }
 
+string RatesJson(const ENUM_TIMEFRAMES tf, const int count)
+{
+   MqlRates r[];
+   ArraySetAsSeries(r, true);
+   int copied = CopyRates(TradeSymbol, tf, 0, count, r);
+   string out = "[";
+   for(int i = copied - 1; i >= 0; i--)
+   {
+      if(i != copied - 1) out += ",";
+      out += "{\"time\":" + IntegerToString((long)r[i].time)
+         + ",\"open\":" + Number(r[i].open) + ",\"high\":" + Number(r[i].high)
+         + ",\"low\":" + Number(r[i].low) + ",\"close\":" + Number(r[i].close) + "}";
+   }
+   return out + "]";
+}
+
 string BuildSnapshot()
 {
    MqlTick tick;
@@ -153,6 +169,8 @@ string BuildSnapshot()
       + IntegerToString((long)tick.time) + "},\"symbol_info\":{\"digits\":"
       + IntegerToString(digits) + ",\"point\":" + Number(SymbolInfoDouble(TradeSymbol, SYMBOL_POINT))
       + ",\"stops_level\":" + IntegerToString(SymbolInfoInteger(TradeSymbol, SYMBOL_TRADE_STOPS_LEVEL))
+      + ",\"freeze_level\":" + IntegerToString(SymbolInfoInteger(TradeSymbol, SYMBOL_TRADE_FREEZE_LEVEL))
+      + ",\"tick_value\":" + Number(SymbolInfoDouble(TradeSymbol, SYMBOL_TRADE_TICK_VALUE))
       + ",\"trade_mode\":\"" + (symbol_mode == SYMBOL_TRADE_MODE_FULL ? "full" : "closed")
       + "\",\"volume_min\":" + Number(SymbolInfoDouble(TradeSymbol, SYMBOL_VOLUME_MIN))
       + ",\"volume_max\":" + Number(SymbolInfoDouble(TradeSymbol, SYMBOL_VOLUME_MAX))
@@ -173,7 +191,10 @@ string BuildSnapshot()
          + ",\"low\":" + Number(rates[i].low) + ",\"close\":" + Number(rates[i].close) + "}";
    }
 
-   json += "],\"positions\":[";
+   json += "],\"rates_tf\":{\"H1\":" + RatesJson(PERIOD_H1, 300)
+      + ",\"H4\":" + RatesJson(PERIOD_H4, 300) + "}";
+
+   json += ",\"positions\":[";
    first = true;
    for(int i = PositionsTotal() - 1; i >= 0; i--)
    {
@@ -194,6 +215,7 @@ string BuildSnapshot()
          + ",\"tp\":" + Number(PositionGetDouble(POSITION_TP))
          + ",\"profit\":" + Number(PositionGetDouble(POSITION_PROFIT))
          + ",\"swap\":" + Number(PositionGetDouble(POSITION_SWAP))
+         + ",\"comment\":\"" + EscapeJson(PositionGetString(POSITION_COMMENT)) + "\""
          + ",\"time\":" + IntegerToString((long)PositionGetInteger(POSITION_TIME)) + "}";
    }
 
@@ -256,11 +278,13 @@ string ExecuteCommand(const string command)
          trade.SetExpertMagicNumber(TradeMagic);
          trade.SetDeviationInPoints((ulong)GetNumber(command, "deviation"));
          string side = GetString(command, "side");
+         string comment = GetString(command, "comment");
+         if(comment == "") comment = "xauusd-bot";
          bool sent = side == "BUY"
             ? trade.Buy(GetNumber(command, "volume"), TradeSymbol, 0,
-                        GetNumber(command, "sl"), GetNumber(command, "tp"), "xauusd-bot")
+                        GetNumber(command, "sl"), GetNumber(command, "tp"), comment)
             : trade.Sell(GetNumber(command, "volume"), TradeSymbol, 0,
-                         GetNumber(command, "sl"), GetNumber(command, "tp"), "xauusd-bot");
+                         GetNumber(command, "sl"), GetNumber(command, "tp"), comment);
          uint retcode = trade.ResultRetcode();
          ok = sent && (retcode == TRADE_RETCODE_DONE || retcode == TRADE_RETCODE_PLACED
                        || retcode == TRADE_RETCODE_DONE_PARTIAL);
@@ -286,6 +310,25 @@ string ExecuteCommand(const string command)
             result_data = "{\"retcode\":" + IntegerToString((int)retcode)
                + ",\"comment\":\"" + EscapeJson(trade.ResultRetcodeDescription()) + "\"}";
          else error = "Close failed: " + IntegerToString((int)retcode) + " "
+                      + trade.ResultRetcodeDescription();
+      }
+      else error = "Position is not an open position belonging to this bot";
+   }
+   else if(action == "modify")
+   {
+      ulong ticket = (ulong)GetNumber(command, "ticket");
+      if(PositionSelectByTicket(ticket)
+         && PositionGetString(POSITION_SYMBOL) == TradeSymbol
+         && (ulong)PositionGetInteger(POSITION_MAGIC) == TradeMagic)
+      {
+         trade.SetExpertMagicNumber(TradeMagic);
+         bool sent = trade.PositionModify(ticket, GetNumber(command, "sl"), GetNumber(command, "tp"));
+         uint retcode = trade.ResultRetcode();
+         ok = sent && retcode == TRADE_RETCODE_DONE;
+         if(ok)
+            result_data = "{\"retcode\":" + IntegerToString((int)retcode)
+               + ",\"comment\":\"" + EscapeJson(trade.ResultRetcodeDescription()) + "\"}";
+         else error = "Modify failed: " + IntegerToString((int)retcode) + " "
                       + trade.ResultRetcodeDescription();
       }
       else error = "Position is not an open position belonging to this bot";
