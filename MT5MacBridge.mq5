@@ -191,7 +191,8 @@ string BuildSnapshot()
          + ",\"low\":" + Number(rates[i].low) + ",\"close\":" + Number(rates[i].close) + "}";
    }
 
-   json += "],\"rates_tf\":{\"H1\":" + RatesJson(PERIOD_H1, 300)
+   json += "],\"rates_tf\":{\"M5\":" + RatesJson(PERIOD_M5, 400)
+      + ",\"H1\":" + RatesJson(PERIOD_H1, 300)
       + ",\"H4\":" + RatesJson(PERIOD_H4, 300) + "}";
 
    json += ",\"positions\":[";

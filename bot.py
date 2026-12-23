@@ -29,6 +29,7 @@ import numpy as np
 
 import config as C
 import libre
+import mtf
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(BASE_DIR, "state.json")
@@ -182,6 +183,26 @@ def range_check(high, low, close, fast, slow, a):
     if sep < C.MIN_EMA_SEP_ATR:
         reasons.append(f"EMA{C.EMA_FAST}/{C.EMA_SLOW} gap {sep:.2f} ATR < {C.MIN_EMA_SEP_ATR}")
     return ", ".join(reasons) or None
+
+
+def room_check(side, rates, entry, sl_dist):
+    """Returns a reason string if a recent high (buys) or low (sells) sits less than MIN_ROOM_R x the stop distance
+    beyond the entry, else None. Price would have to break through that level early on its way to TP.
+    rates = closed candles; the last 2 are left out so the signal candle's own wick doesn't count as a level."""
+    n, min_r = int(getattr(C, "ROOM_LOOKBACK_BARS", 48)), float(getattr(C, "MIN_ROOM_R", 0) or 0)
+    if min_r <= 0 or n <= 0 or sl_dist <= 0 or len(rates) < 3:
+        return None
+    window = rates[-n - 2:-2]
+    if side == "BUY":
+        level = float(window["high"].max())
+        room = level - entry
+    else:
+        level = float(window["low"].min())
+        room = entry - level
+    if 0 < room < min_r * sl_dist:
+        what = "recent high" if side == "BUY" else "recent low"
+        return f"{what} {level:.2f} is only {room / sl_dist:.1f}R from entry (need {min_r:g}R of room)"
+    return None
 
 
 # ============================== strategy ==============================
@@ -471,11 +492,11 @@ class MT5Bridge:
             comment=p.get("comment", ""),
         ) for p in data.get("positions", [])]
 
-    TF_NAMES = {60: "H1", 240: "H4"}
+    TF_NAMES = {5: "M5", 60: "H1", 240: "H4"}
     TF_BY_NAME = {"M1": 1, "M5": 5, "M15": 15, "M30": 30, "H1": 60, "H4": 240, "D1": 1440}
 
     def copy_rates_from_pos(self, symbol, timeframe, start, count):
-        """The EA's chart timeframe comes in 'rates'; H1 and H4 also come in 'rates_tf' (for the Libre engine)."""
+        """The EA's chart timeframe comes in 'rates'; M5, H1 and H4 also come in 'rates_tf' (Libre and mtf engines)."""
         d = self.fresh_data()
         if symbol != d.get("symbol"):
             return None
@@ -585,6 +606,9 @@ TF = {"M1": mt5.TIMEFRAME_M1, "M5": mt5.TIMEFRAME_M5, "M15": mt5.TIMEFRAME_M15,
 def connect():
     if C.TIMEFRAME not in TF:
         raise RuntimeError(f"Unknown TIMEFRAME {C.TIMEFRAME}. Use one of: {', '.join(TF)}")
+    if Engine.use_mtf() and C.TIMEFRAME != "M15":
+        raise RuntimeError("STRATEGY = 'mtf' needs TIMEFRAME = 'M15' in config.py (and SignalTimeframe = PERIOD_M15 "
+                           "in the EA).")
     mt5.initialize()
     acc = mt5.account_info()
     if acc is None:
@@ -602,9 +626,10 @@ def my_positions():
     return [p for p in pos if p.magic == C.MAGIC]
 
 
-def build_trade(side, atr_value, sl_level=None):
+def build_trade(side, atr_value, sl_level=None, min_sl_dist=None):
     """Entry/SL/TP/lots for a signal at the current price.
-    sl_level: optional price for the stop (e.g. beyond an FVG); otherwise the stop is ATR * SL_ATR_MULT."""
+    sl_level: optional price for the stop (e.g. beyond an FVG or a retest); otherwise the stop is ATR * SL_ATR_MULT.
+    min_sl_dist: the closest that stop may be to the entry (default FVG_MIN_SL_ATR x atr_value)."""
     info = mt5.symbol_info(C.SYMBOL)
     tick = mt5.symbol_info_tick(C.SYMBOL)
     buy = side == "BUY"
@@ -612,7 +637,8 @@ def build_trade(side, atr_value, sl_level=None):
     min_dist = (info.trade_stops_level + 5) * info.point
     if sl_level is not None:
         sl_dist = (entry - sl_level) if buy else (sl_level - entry)
-        sl_dist = max(sl_dist, atr_value * C.FVG_MIN_SL_ATR, min_dist)   # never tighter than the minimum
+        floor = atr_value * C.FVG_MIN_SL_ATR if min_sl_dist is None else min_sl_dist
+        sl_dist = max(sl_dist, floor, min_dist)                            # never tighter than the minimum
     else:
         sl_dist = max(atr_value * C.SL_ATR_MULT, min_dist)
     tp_dist = max(sl_dist * C.RISK_REWARD, min_dist)
@@ -623,21 +649,55 @@ def build_trade(side, atr_value, sl_level=None):
             "risk_money": risk_money}
 
 
+def plan_trade(side, rates):
+    """A Libre engine signal turned into a trade with the classic rules: stop at SL_ATR_MULT x ATR of the signal's
+    timeframe, TP at RISK_REWARD x the stop, lots risking RISK_PER_TRADE_PCT. The trade must also pass the classic
+    trend filter (EMA fast/slow and EMA_TREND), the range filter and the room-to-TP check.
+    rates = closed candles of the signal's timeframe. Returns the trade, or raises RuntimeError(reason) to skip it."""
+    close, high, low = (rates[k].astype(float) for k in ("close", "high", "low"))
+    if len(close) < max(C.EMA_SLOW, C.ADX_PERIOD * 2, C.ATR_PERIOD) + 5:
+        raise RuntimeError(f"only {len(close)} candles, too few for the trade filters")
+    fast, slow, trend = ema(close, C.EMA_FAST), ema(close, C.EMA_SLOW), ema(close, C.EMA_TREND)
+    a = atr(high, low, close, C.ATR_PERIOD)
+    buy = side == "BUY"
+    if C.USE_TREND_FILTER:
+        with_trend = (fast[-1] > slow[-1] and close[-1] > trend[-1]) if buy else \
+                     (fast[-1] < slow[-1] and close[-1] < trend[-1])
+        if not with_trend:
+            raise RuntimeError(f"against the trend (needs EMA{C.EMA_FAST} {'above' if buy else 'below'} "
+                               f"EMA{C.EMA_SLOW} and price {'above' if buy else 'below'} EMA{C.EMA_TREND})")
+    ranging = range_check(high, low, close, fast, slow, a)
+    mode = str(getattr(C, "RANGE_FILTER", "block")).lower()
+    if ranging and mode == "block":
+        raise RuntimeError(f"ranging market ({ranging})")
+    if ranging and mode == "log":
+        log.info("Range filter (log-only) would have skipped this %s: %s", side, ranging)
+    trade = build_trade(side, float(a[-1]))
+    why = room_check(side, rates, trade["entry"], abs(trade["entry"] - trade["sl"]))
+    if why:
+        raise RuntimeError(why)
+    return trade
+
+
 def risk_lots(side, entry, sl):
-    """Classic position sizing, used by every strategy engine: the lot size that loses RISK_PER_TRADE_PCT of the
-    balance if the stop is hit, rounded down to the volume step and capped by MAX_LOT (never below the broker's
-    minimum lot). Returns (lots, risk_money)."""
+    """Position sizing, used by every strategy engine: the largest lot size (whole volume steps, capped by MAX_LOT)
+    that loses no more than RISK_PER_TRADE_PCT of the balance if the stop is hit. If even the broker's minimum lot
+    would lose more, it raises RuntimeError so the trade is skipped rather than over-risked.
+    Returns (lots, risk_money), risk_money being what that lot size loses at the stop."""
     info = mt5.symbol_info(C.SYMBOL)
     order_type = mt5.ORDER_TYPE_BUY if side == "BUY" else mt5.ORDER_TYPE_SELL
-    loss_1lot = mt5.order_calc_profit(order_type, C.SYMBOL, 1.0, entry, sl)
+    loss_1lot = abs(mt5.order_calc_profit(order_type, C.SYMBOL, 1.0, entry, sl) or 0)
     if not loss_1lot:
         raise RuntimeError("Could not calculate risk per lot.")
-    risk_money = mt5.account_info().balance * C.RISK_PER_TRADE_PCT / 100
-    lots = risk_money / abs(loss_1lot)
+    budget = mt5.account_info().balance * C.RISK_PER_TRADE_PCT / 100
     step = info.volume_step
-    lots = np.floor(lots / step) * step
-    lots = round(min(max(lots, info.volume_min), min(info.volume_max, C.MAX_LOT)), 2)
-    return float(lots), float(risk_money)
+    lots = min(np.floor(budget / loss_1lot / step + 1e-9) * step, info.volume_max, C.MAX_LOT)
+    if lots < info.volume_min - 1e-9:
+        raise RuntimeError(f"stop too wide for {C.RISK_PER_TRADE_PCT:g}% risk: the smallest lot "
+                           f"({info.volume_min:g}) would lose {info.volume_min * loss_1lot:.2f}, "
+                           f"the limit is {budget:.2f}")
+    lots = round(float(lots), max(0, -int(np.floor(np.log10(step)))))
+    return lots, round(lots * loss_1lot, 2)
 
 
 def filling_mode(_info):
@@ -739,12 +799,17 @@ class Engine:
         self.seen_deals = None
         self.chart, self.indicators = {}, {}
         self.t_hist = self.t_chart = self.t_snap = self.t_offset = 0.0
-        self.libre = (libre.LibreEngine(mt5, event, close_position, self.block_reason, risk_lots)
+        self.libre = (libre.LibreEngine(mt5, event, close_position, self.block_reason, risk_lots, plan_trade)
                       if self.use_libre() else None)
+        self.m5_missing = False                   # the EA doesn't send M5 candles (mtf then confirms on M15 only)
 
     @staticmethod
     def use_libre():
         return str(getattr(C, "STRATEGY", "classic")).lower() == "libre"
+
+    @staticmethod
+    def use_mtf():
+        return str(getattr(C, "STRATEGY", "classic")).lower() == "mtf"
 
     # ---- thread bridge ----
     def call(self, fn, *args, timeout=20):
@@ -909,9 +974,9 @@ class Engine:
             now_price = tick.ask if prop["trade"]["side"] == "BUY" else tick.bid
             if abs(now_price - prop["trade"]["entry"]) > prop["atr"] * C.MAX_DRIFT_ATR:
                 raise RuntimeError("Price moved too far since the signal")
-            t = dict(prop["trade"])
-            fresh = build_trade(t["side"], prop["atr"], prop.get("sl_level"))
-            t.update(lots=fresh["lots"], entry=fresh["entry"], risk_money=fresh["risk_money"])
+            # Rebuild SL/TP from the current price, so the reward is still RISK_REWARD x the risk.
+            t = build_trade(prop["trade"]["side"], prop["atr"], prop.get("sl_level"), prop.get("min_sl"))
+            rec.update(entry=t["entry"], sl=t["sl"], tp=t["tp"], lots=t["lots"])
             place_order(t)
         except Exception as e:
             rec["outcome"] = f"Accept failed: {e}"
@@ -926,8 +991,33 @@ class Engine:
         r = mt5.copy_rates_from_pos(C.SYMBOL, TF[C.TIMEFRAME], 1, BARS_NEEDED)  # start at 1 = skip forming bar
         return r if r is not None and len(r) > 0 else None
 
+    def closed_tf(self, name, count=300):
+        """Closed candles of another timeframe sent by the EA. None for M5 when the EA is too old to send them."""
+        try:
+            r = mt5.copy_rates_from_pos(C.SYMBOL, TF[name], 1, count)
+        except RuntimeError as e:
+            if name != "M5":
+                raise
+            if not self.m5_missing:
+                event("warn", f"{e} Until then retests are confirmed on M15 only.")
+            self.m5_missing = True
+            return None
+        if name == "M5" and self.m5_missing:
+            self.m5_missing = False
+            event("info", "The EA now sends M5 candles: retests are confirmed on M15 and M5.")
+        return r if r is not None and len(r) > 0 else None
+
+    def trigger_rates(self):
+        """(closed candles, timeframe) whose close starts a scan: M5 for the mtf strategy (M15 when the EA doesn't
+        send M5), TIMEFRAME for the classic one."""
+        if self.use_mtf():
+            r = self.closed_tf("M5", 400)
+            if r is not None:
+                return r, "M5"
+        return self.closed_rates(), C.TIMEFRAME
+
     def sync_last_bar(self):
-        r = self.closed_rates()
+        r = self.trigger_rates()[0]
         if r is not None:
             self.last_bar = int(r[-1]["time"])
 
@@ -939,22 +1029,42 @@ class Engine:
                 p["rec"]["outcome"] = "Expired (no answer)"
                 event("info", f"{p['rec']['side']} recommendation expired")
 
+    def scan_mtf(self, m15, trig, trig_tf):
+        """Run the mtf strategy on the candles that have just closed. Returns (signal or None, status line)."""
+        h1, h4 = self.closed_tf("H1", 300), self.closed_tf("H4", 300)
+        if h1 is None or h4 is None:
+            return None, "waiting for H1/H4 candles from the EA"
+        tick = mt5.symbol_info_tick(C.SYMBOL)
+        now_srv = max(int(tick.time) if tick else 0, int(trig[-1]["time"]) + 60 * mtf.TF_MINUTES[trig_tf])
+        return mtf.analyze(m15, h1, h4, now_srv, m5=trig if trig_tf == "M5" else None,
+                           skip_keys=set(self.traded_keys), offset=self.offset)
+
     def check_market(self):
-        rates = self.closed_rates()
-        if rates is None:
+        trig, trig_tf = self.trigger_rates()
+        if trig is None:
             return
-        bar_time = int(rates[-1]["time"])
+        bar_time = int(trig[-1]["time"])
         if bar_time == self.last_bar:
             return                       # only evaluate once per new closed candle
         self.last_bar = bar_time
         now = int(time.time())
+        use_mtf = self.use_mtf()
+        rates = self.closed_rates() if use_mtf else trig       # TIMEFRAME candles (M15 for mtf)
+        if rates is None:
+            return
 
-        sig = analyze(rates)
-        if sig is not None and sig["key"] in self.traded_keys:
-            sig = None                   # this setup was already handled on an earlier candle
+        if use_mtf:
+            sig, status = self.scan_mtf(rates, trig, trig_tf)
+        else:
+            sig, status = analyze(rates), None
+            if sig is not None and sig["key"] in self.traded_keys:
+                sig = None               # this setup was already handled on an earlier candle
         if sig is None:
-            self.last_scan = {"t": now, "result": "No signal on the latest candle"}
-            log.info("Scan: no signal - %s", scan_summary(rates))
+            self.last_scan = {"t": now, "result": "No signal" + (f": {status}" if status else " on the latest candle")}
+            if not use_mtf:
+                log.info("Scan: no signal - %s", scan_summary(rates))
+            elif int(rates[-1]["time"]) == bar_time + 60 * mtf.TF_MINUTES[trig_tf] - 900:
+                log.info("Scan: no signal - %s", status)          # once per M15 candle, not every M5
             return
         self.traded_keys.append(sig["key"])
         self.save_state()
@@ -971,18 +1081,28 @@ class Engine:
         br = self.block_reason()
         if br:
             return done(f"Skipped: {br}")
-        mode = str(getattr(C, "RANGE_FILTER", "block")).lower()
+        mode = str(getattr(C, "RANGE_FILTER", "block")).lower()   # the mtf strategy has its own filters (ranging=None)
         if sig.get("ranging") and mode == "block":
             return done(f"Skipped: ranging market ({sig['ranging']})")
         if sig.get("ranging") and mode == "log":
             rec["reason"] += f" | range filter would skip: {sig['ranging']}"
             log.info("Range filter (log-only) would have skipped this %s: %s", sig["side"], sig["ranging"])
         try:
-            trade = build_trade(sig["side"], sig["atr"], sig.get("sl_level"))
+            trade = build_trade(sig["side"], sig["atr"], sig.get("sl_level"), sig.get("min_sl"))
         except Exception as e:
             return done(f"Skipped: {e}", "warn")
         rec.update(entry=trade["entry"], sl=trade["sl"], tp=trade["tp"], lots=trade["lots"])
         sig.update(entry=trade["entry"], sl=trade["sl"], tp=trade["tp"])
+        sl_dist = abs(trade["entry"] - trade["sl"])
+        if use_mtf:
+            if sl_dist > sig["max_sl"]:
+                return done(f"Skipped: stop {sl_dist:.2f} is wider than {getattr(C, 'MTF_MAX_SL_ATR', 2.0):g} "
+                            f"H1 ATR ({sig['max_sl']:.2f})")
+            why = mtf.room_check(sig["side"], trade["entry"], sl_dist, sig["levels"])
+        else:
+            why = room_check(sig["side"], rates, trade["entry"], sl_dist)
+        if why:
+            return done(f"Skipped: {why}")
 
         if C.USE_CLAUDE_FILTER and C.ANTHROPIC_API_KEY:
             ok, why = ask_claude(sig, rates)
@@ -1000,7 +1120,8 @@ class Engine:
                 done(f"Order failed: {e}", "error")
         else:
             pid = rec["id"]
-            self.proposals[pid] = {"trade": trade, "atr": sig["atr"], "sl_level": sig.get("sl_level"), "rec": rec,
+            self.proposals[pid] = {"trade": trade, "atr": sig["atr"], "sl_level": sig.get("sl_level"),
+                                   "min_sl": sig.get("min_sl"), "rec": rec,
                                    "created": now, "expires_at": time.time() + C.PROPOSAL_TTL_SEC}
             rec["outcome"] = "Awaiting your decision"
             self.last_scan = {"t": now, "result": f"{sig['side']} signal - awaiting your decision"}
@@ -1044,10 +1165,12 @@ class Engine:
         rs, a = rsi(close, C.RSI_PERIOD), atr(high, low, close, C.ATR_PERIOD)
         sl = slice(len(r) - min(CHART_BARS, len(r)), None)
         rd = lambda arr: [round(float(v), d) for v in arr[sl]]
+        ctx = mtf.last_context() if self.use_mtf() else None
         self.chart = {
             "candles": [[self.utc(int(x["time"])), round(float(x["open"]), d), round(float(x["high"]), d),
                          round(float(x["low"]), d), round(float(x["close"]), d)] for x in r[sl]],
             "ema_fast": rd(f), "ema_slow": rd(s), "ema_trend": rd(t),
+            "levels": [[k.upper(), round(ctx[k], d)] for k in ("pdh", "pdl") if ctx and ctx.get(k) is not None],
         }
         i = -2   # last CLOSED candle
         self.indicators = {
@@ -1056,6 +1179,11 @@ class Engine:
             "atr": round(float(a[i]), d), "close": round(float(close[i]), d),
             "bias": "Bullish" if close[i] > t[i] else "Bearish",
         }
+        if ctx:
+            word = {1: "Bullish", -1: "Bearish", 0: "Mixed"}
+            self.indicators.update(h4_bias=word[ctx["h4_bias"]], h1_bias=word[ctx["h1_bias"]],
+                                   pdh=round(ctx["pdh"], d) if ctx.get("pdh") else None,
+                                   pdl=round(ctx["pdl"], d) if ctx.get("pdl") else None)
 
     def make_snapshot(self):
         acc, info, tick = mt5.account_info(), mt5.symbol_info(C.SYMBOL), mt5.symbol_info_tick(C.SYMBOL)
@@ -1123,10 +1251,19 @@ class Engine:
         acc = connect()
         kind = "DEMO" if acc.trade_mode == mt5.ACCOUNT_TRADE_MODE_DEMO else "LIVE"
         event("info", f"Connected to {kind} account {acc.login} ({C.SYMBOL}, {C.TIMEFRAME}). Bot is OFF.")
+        if self.use_mtf():
+            setups = {"pdh_pdl": "PDH/PDL break & retest", "fvg": "H1 FVG retest", "ema": "H1 EMA pullback"}
+            names = [setups.get(x, x) for x in getattr(C, "MTF_SETUPS", setups)]
+            event("info", f"Strategy: multi-timeframe levels ({', '.join(names)}) with the H4/H1 EMA bias, entered when "
+                          f"a M15/M5 candle confirms the retest; SL beyond the retest, TP {C.RISK_REWARD:g}x the SL, "
+                          f"closed only at SL or TP; {C.RISK_PER_TRADE_PCT:g}% risk per trade.")
         if self.libre:
+            stops = ("Libre's own SL/TP and exits" if self.libre.native else
+                     f"SL {C.SL_ATR_MULT:g} ATR, TP {C.RISK_REWARD:g}x the SL, closed only at SL or TP, "
+                     f"trend/range/room-to-TP filters")
             event("info", f"Strategy: EA31337-Libre port ({getattr(C, 'LIBRE_STRATEGY', 'MA')} on "
-                          f"{', '.join(self.libre.tfs)}) with the classic risk rules (risk per trade, max open "
-                          f"trades, daily loss limit, spread, trading hours, max lot).")
+                          f"{', '.join(self.libre.tfs)}): {stops}; {C.RISK_PER_TRADE_PCT:g}% risk per trade, "
+                          f"max open trades, daily loss limit, spread, trading hours, max lot.")
         self.detect_offset()
         self.t_offset = time.time()
         self.sync_last_bar()

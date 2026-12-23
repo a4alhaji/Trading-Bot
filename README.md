@@ -63,9 +63,30 @@ Look at MT5's **Toolbox > Experts** tab and at the Python terminal. Each side no
 | `Could not select symbol` | The symbol name isn't in your broker's Market Watch; fix it in both places |
 | No messages at all in Experts | The EA isn't running: check the chart shows the EA's name/hat icon and the Journal tab for compile/load errors |
 
+## Strategy
+
+`STRATEGY` in `config.py` picks the engine. The default, `"mtf"` (`mtf.py`), combines four things:
+
+1. **EMA bias (H4 + H1).** Trades go with the H4/H1 EMA trend, never against it.
+2. **Levels (H1).** Previous day high/low (PDH/PDL), fresh H1 fair value gaps, and the H1 EMA20-50 zone.
+3. **The setup.** *PDH/PDL break & retest*: an H1 candle closes above PDH (below PDL), price moves away, comes back to
+   the level and the level holds. *FVG retest*: price's first return into a fresh H1 gap. *EMA pullback*: price pulls
+   back into the H1 EMA zone while the EMAs are stacked.
+4. **Confirmation (M15 / M5).** The trade is placed only when a M15 candle (rejection wick or close beyond the previous
+   candle) or M5 structure (a close beyond every high/low since the retest began) confirms the retest within an hour.
+   The EMA pullback is confirmed on H1 or M15.
+
+Every trade risks `RISK_PER_TRADE_PCT` of the balance, with the stop beyond the retest and TP at `RISK_REWARD` x the
+stop, and ends only at SL or TP. The settings (`MTF_*`) are explained in `config.py`. The dashboard shows the
+previous day high/low on the chart and the H4/H1 bias; `bot.log` has one line per M15 candle saying which levels
+are in play.
+
+M5 candles need the current `MT5MacBridge.mq5`: recompile it in MetaEditor and re-attach it. Until then the bot
+says so in the activity log and confirms on M15 only.
+
 ## How it works
 
-- The EA sends account status, quotes, up to 500 candles, bot-owned positions and recent bot deal history to the loopback-only Python service.
+- The EA sends account status, quotes, up to 500 candles (plus M5, H1 and H4 candles), bot-owned positions and recent bot deal history to the loopback-only Python service.
 - Python calculates the indicators, signal, risk sizing, and dashboard data.
 - For risk sizing, Python asks the EA to calculate the potential loss using MT5's `OrderCalcProfit`.
 - Orders and closes are sent back as bridge commands; the EA executes them using MT5's trade API.
@@ -83,6 +104,8 @@ Look at MT5's **Toolbox > Experts** tab and at the Python terminal. Each side no
 ## Files
 
 - `bot.py`: native Python strategy, risk checks, bridge server and dashboard backend
+- `mtf.py`: the multi-timeframe level strategy (default)
+- `libre.py`: port of the EA31337-Libre strategy (`STRATEGY = "libre"`)
 - `MT5MacBridge.mq5`: MT5 Expert Advisor bridge
 - `dashboard.html`: local dashboard
 - `config.py`: Python settings

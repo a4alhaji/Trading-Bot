@@ -1,6 +1,6 @@
 {
-  "mode": "auto",
-  "enabled": true,
+  "mode": "recommend",
+  "enabled": false,
   "traded_keys": [
     "pullback-SELL-1795175100",
     "pullback-BUY-1795437000",
@@ -42,6 +42,11 @@
     "pullback-BUY-1796698800",
     "pullback-BUY-1796715000",
     "pullback-BUY-1796723100",
-    "cross-BUY-1796814000"
+    "cross-BUY-1796814000",
+    "ema-SELL-1797524100",
+    "ema-SELL-1797624000",
+    "pdl-SELL-20808",
+    "pdl-SELL-20809",
+    "ema-SELL-1797955200"
   ]
 }

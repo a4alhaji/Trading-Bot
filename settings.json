@@ -6,7 +6,7 @@
   "SL_ATR_MULT": 1.5,
   "RISK_REWARD": 2.0,
   "MAX_LOT": 5.0,
-  "TRADE_START_UTC": 7,
-  "TRADE_END_UTC": 20,
+  "TRADE_START_UTC": 0,
+  "TRADE_END_UTC": 24,
   "USE_CLAUDE_FILTER": false
 }

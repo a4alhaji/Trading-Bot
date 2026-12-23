@@ -303,8 +303,10 @@ function renderStatus(s) {
   $('indicators').innerHTML = i.rsi == null ? '<div class="k">Waiting for data...</div><div></div>' :
     row(`EMA ${st.ema_fast}`, num(i.ema_fast)) + row(`EMA ${st.ema_slow}`, num(i.ema_slow)) +
     row(`EMA ${st.ema_trend}`, num(i.ema_trend)) + row(`RSI ${st.rsi_period}`, num(i.rsi, 1)) +
-    row(`ATR ${st.atr_period}`, num(i.atr)) + row('Trend bias', arrow);
-  $('chartLegend').innerHTML = `<span><i style="background:#4c8dff"></i>EMA ${st.ema_fast}</span><span><i style="background:#f0b429"></i>EMA ${st.ema_slow}</span><span><i style="background:#b07cff"></i>EMA ${st.ema_trend}</span><span>Dashed lines = your open trades (entry / SL / TP)</span>`;
+    row(`ATR ${st.atr_period}`, num(i.atr)) + row('Trend bias', arrow) +
+    (i.h4_bias ? row('H4 / H1 bias', [i.h4_bias, i.h1_bias].map(b => `<span class="${b === 'Bullish' ? 'pos' : b === 'Bearish' ? 'neg' : 'muted'}">${b}</span>`).join(' / ')) : '') +
+    (i.pdh != null ? row('Prev. day high / low', num(i.pdh) + ' / ' + num(i.pdl)) : '');
+  $('chartLegend').innerHTML = `<span><i style="background:#4c8dff"></i>EMA ${st.ema_fast}</span><span><i style="background:#f0b429"></i>EMA ${st.ema_slow}</span><span><i style="background:#b07cff"></i>EMA ${st.ema_trend}</span><span>Dashed lines = your open trades (entry / SL / TP)${(s.chart || {}).levels && s.chart.levels.length ? ', blue = previous day high / low' : ''}</span>`;
 }
 
 function renderSignals(s) {
@@ -343,6 +345,8 @@ function renderChart(s) {
   pos.forEach(p => { levels.push(['Entry ' + p.side, p.open_price, '#8a99ad']); if (p.sl) levels.push(['SL', p.sl, '#f6465d']); if (p.tp) levels.push(['TP', p.tp, '#2ebd85']); });
   levels.forEach(l => { lo = Math.min(lo, l[1]); hi = Math.max(hi, l[1]); });
   if (bid) { lo = Math.min(lo, bid); hi = Math.max(hi, bid); }
+  const span = hi - lo;   // previous day high/low: drawn when near the visible prices, so the candles stay readable
+  (ch.levels || []).forEach(l => { if (l[1] > lo - span * 0.6 && l[1] < hi + span * 0.6) { levels.push([l[0], l[1], '#5bc0de']); lo = Math.min(lo, l[1]); hi = Math.max(hi, l[1]); } });
   const pad = (hi - lo) * 0.05 || 1; lo -= pad; hi += pad;
   const cw = (W - pl - pr) / n, x = i => pl + (i + 0.5) * cw, y = v => pt + (hi - v) * (H - pt - pb) / (hi - lo);
   const bw = Math.max(1.5, cw * 0.62);

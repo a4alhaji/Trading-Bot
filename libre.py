@@ -22,8 +22,15 @@ How Libre trades (defaults: MA strategy on H1 and H4):
 
 Changed from the original EA: the bot's classic risk rules apply to every new trade. It must pass the bot's
 block_reason() (trading hours, spread, max open trades, daily loss limit, algo trading on), its lot size risks
-RISK_PER_TRADE_PCT of the balance at Libre's stop (capped by MAX_LOT), and the SL/TP go on with the order. The
+RISK_PER_TRADE_PCT of the balance at the stop (capped by MAX_LOT), and the SL/TP go on with the order. The
 original uses the broker's minimum lot, has no limit on open trades, and sets the SL/TP just after entry.
+
+By default (LIBRE_NATIVE_STOPS = False) Libre only picks the entries; the bot sets the trade. Libre's SL and TP
+come from two unrelated indicator levels, so its reward/risk varied from about 0.1 to 1, and its early exits cut
+trades before either level. Instead: SL at SL_ATR_MULT x ATR of the signal's timeframe, TP at RISK_REWARD x the
+SL, and the trade only ends at SL or TP (no opposite-signal, profit/loss or 30-bar closes). The signal must also
+pass the classic trend, range and room-to-TP filters (bot.plan_trade). LIBRE_NATIVE_STOPS = True restores the
+original SL/TP and exits described above.
 """
 import math
 from datetime import datetime, timezone
@@ -234,11 +241,13 @@ def close_filter_ok(method):
 
 # ============================== engine ==============================
 class LibreEngine:
-    def __init__(self, mt5, event, close_position, block_reason, risk_lots):
-        """block_reason() -> str or None and risk_lots(side, entry, sl) -> (lots, risk_money) are the bot's classic
-        risk rules, shared with the classic strategy."""
+    def __init__(self, mt5, event, close_position, block_reason, risk_lots, plan_trade):
+        """block_reason() -> str or None, risk_lots(side, entry, sl) -> (lots, risk_money) and
+        plan_trade(side, closed_rates) -> trade dict (raises RuntimeError to skip) are the bot's classic rules,
+        shared with the classic strategy."""
         self.mt5, self.event, self.close_position = mt5, event, close_position
-        self.block_reason, self.risk_lots = block_reason, risk_lots
+        self.block_reason, self.risk_lots, self.plan_trade = block_reason, risk_lots, plan_trade
+        self.native = bool(getattr(C, "LIBRE_NATIVE_STOPS", False))
         name = getattr(C, "LIBRE_STRATEGY", "MA")
         self.tfs = list(getattr(C, "LIBRE_TIMEFRAMES", ("H1", "H4")))
         self.strats = {tf: STRATEGIES[name](tf) for tf in self.tfs}
@@ -326,7 +335,7 @@ class LibreEngine:
         if sig_close == sig_open:
             return                                   # EA::ProcessTick only queues signals where they differ
         mine = self.libre_positions(tf)
-        if mine and sig_close != 0:
+        if self.native and mine and sig_close != 0:   # otherwise trades only end at their SL or TP
             closing_buys = sig_close > 0
             ptype = self.mt5.POSITION_TYPE_BUY if closing_buys else 1
             for p in mine:
@@ -338,15 +347,46 @@ class LibreEngine:
             if br:
                 self.event("info", f"{label}: {side} signal skipped: {br} - {s.summary()}")
                 return
-            if not can_open:
-                self.event("info", f"{label}: {side} signal (not placed: recommend mode) - {s.summary()}")
+            if self.native:
+                if not can_open:
+                    self.event("info", f"{label}: {side} signal (not placed: recommend mode) - {s.summary()}")
+                    return
+                self.open_order(side, label, i, t, s)
                 return
-            self.open_order(side, label, i, t, s)
+            try:
+                trade = self.plan_trade(side, rates[:-1])     # closed candles of this timeframe
+            except Exception as e:
+                self.event("info", f"{label}: {side} signal skipped: {e} - {s.summary()}")
+                return
+            if not can_open:
+                self.event("info", f"{label}: {side} signal (not placed: recommend mode) - would be {trade['lots']} "
+                                   f"lots @ {trade['entry']} (SL {trade['sl']}, TP {trade['tp']}) - {s.summary()}")
+                return
+            self.send_order(side, label, trade["lots"], trade["entry"], trade["sl"], trade["tp"], s,
+                            trade["risk_money"])
+
+    def send_order(self, side, label, lots, entry, sl, tp, s, risk_money=None):
+        buy = side == "BUY"
+        req = {
+            "action": self.mt5.TRADE_ACTION_DEAL, "symbol": C.SYMBOL, "volume": lots,
+            "type": self.mt5.ORDER_TYPE_BUY if buy else self.mt5.ORDER_TYPE_SELL,
+            "price": entry, "sl": sl, "tp": tp, "deviation": C.DEVIATION_POINTS,
+            "magic": C.MAGIC, "comment": label, "type_time": self.mt5.ORDER_TIME_GTC,
+            "type_filling": self.mt5.ORDER_FILLING_RETURN,
+        }
+        res = self.mt5.order_send(req)
+        if res is None or res.retcode != self.mt5.TRADE_RETCODE_DONE:
+            self.event("error", f"{label}: {side} failed: {getattr(res, 'comment', '')}")
+            return
+        risk = f", risk {risk_money:.2f}" if risk_money is not None else ""
+        self.event("info", f"{label}: placed {side} {lots} lots @ {entry} (SL {sl}, TP {tp}{risk}) - {s.summary()}")
+        self.mt5.wait_for_snapshot()                  # so the next timeframe's open-trade check sees this trade
 
     def open_order(self, side, label, i, t, s):
-        """Market order sized by the classic risk rules. The stop is Libre's own indicator stop, so the lot size
-        risks RISK_PER_TRADE_PCT of the balance there; then SL/TP are worked out exactly as Libre sets them just
-        after entry (for a trade of that size) and sent with the order, so the trade is never unprotected."""
+        """LIBRE_NATIVE_STOPS only. Market order sized by the classic risk rules. The stop is Libre's own indicator
+        stop, so the lot size risks RISK_PER_TRADE_PCT of the balance there; then SL/TP are worked out exactly as
+        Libre sets them just after entry (for a trade of that size) and sent with the order, so the trade is never
+        unprotected."""
         buy = side == "BUY"
         cmd = BUY if buy else SELL
         P = s.P
@@ -369,22 +409,12 @@ class LibreEngine:
         if not sl_ok:
             self.event("warn", f"{label}: {side} signal skipped: stop loss {sl_raw} is not valid at {entry}")
             return
-        req = {
-            "action": self.mt5.TRADE_ACTION_DEAL, "symbol": C.SYMBOL, "volume": lots,
-            "type": self.mt5.ORDER_TYPE_BUY if buy else self.mt5.ORDER_TYPE_SELL,
-            "price": entry, "sl": sl, "tp": tp, "deviation": C.DEVIATION_POINTS,
-            "magic": C.MAGIC, "comment": label, "type_time": self.mt5.ORDER_TIME_GTC,
-            "type_filling": self.mt5.ORDER_FILLING_RETURN,
-        }
-        res = self.mt5.order_send(req)
-        if res is None or res.retcode != self.mt5.TRADE_RETCODE_DONE:
-            self.event("error", f"{label}: {side} failed: {getattr(res, 'comment', '')}")
-            return
-        self.event("info", f"{label}: placed {side} {lots} lots @ {entry} (SL {sl}, TP {tp}) - {s.summary()}")
-        self.mt5.wait_for_snapshot()                  # so the next timeframe's open-trade check sees this trade
+        self.send_order(side, label, lots, entry, sl, tp, s)
 
     # ---- EA::ProcessTrades ----
     def process_trades(self, now):
+        if not self.native:
+            return            # SL and TP went on with the order; the trade ends at one of them, nothing to manage
         i, t = self.info()
         acc = self.mt5.account_info()
         live = set()
